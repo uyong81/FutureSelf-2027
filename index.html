@@ -98,10 +98,19 @@ async function send(kind,v){
  if(!bus?.connected||!secret)return
  try{let iv=crypto.getRandomValues(new Uint8Array(12)),text=JSON.stringify(v),sig=host?hex(await sub.sign(signAlg,signer,enc.encode(text))):''
  let data=await sub.encrypt({name:'AES-GCM',iv},secret,enc.encode(JSON.stringify([text,sig])))
- if(bus.connected)bus.publish(topic+kind,hex(iv)+hex(data),{qos:0,retain:false})}catch{}
+ if(bus.connected&&(!host||currentConsole()))bus.publish(topic+kind,hex(iv)+hex(data),{qos:0,retain:false})}catch{}
 }
 function report(){if(!host&&room&&bus?.connected){clearTimeout(window.st);window.st=setTimeout(()=>send('r',status()),150)}}
-function broadcast(){if(!host||!unlocked)return;let g=groups();send('s',{n:cap,t:Math.max(Date.now(),seq+1),rev,g:shared&&g.n>=3?g:null});seq=Math.max(Date.now(),seq+1)}
+function currentConsole(){
+ if(!host||!unlocked)return false
+ let active=JSON.parse(localStorage.getItem(build+'host')||'null')
+ if(active?.owner===hostId&&active.key===identity.key&&active.rev===rev)return true
+ unlocked=false;bus?.end(true);sessionStorage.removeItem(build)
+ $('screen').innerHTML=sect(T('Console paused','控制台已暂停'),T('Another tab took control or this room was reset. Close this tab.','另一页面已接管或会议已重设。请关闭此页面。'))
+ $('foot').innerHTML='';return false
+}
+window.addEventListener('storage',e=>{if(host&&unlocked&&e.key===build+'host')currentConsole()})
+function broadcast(){if(!currentConsole())return;let g=groups();send('s',{n:cap,t:Math.max(Date.now(),seq+1),rev,g:shared&&g.n>=3?g:null});seq=Math.max(Date.now(),seq+1)}
 function receiveStage(n){
  let changed=cap!==n;cap=n
  if(d.issued)return; if(stage>cap){go(cap)}
@@ -121,6 +130,8 @@ async function message(t,b){
  }else{
  if(t!==topic+'s'||!await sub.verify(signAlg,verifier,raw(sig),enc.encode(text))||v.t<=lastSeq)return
  lastSeen=Date.now();lastSeq=v.t
+ // A heartbeat from an older presenter tab may have a newer send time.
+ if(!Number.isSafeInteger(v.rev)||v.rev<(d.rev||0)||(v.rev===d.rev&&v.n!==cap))return
  if(v.rev>=Number(d.override||0)){d.override=0;d.rev=v.rev;d.limit=v.n;save();if(cap!==v.n)receiveStage(v.n)}
  totals=v.g;$('stats').innerHTML=bars(totals);net()
  }
@@ -143,8 +154,8 @@ function monitor(){
  $('roster').textContent=rows.map(c=>c.last.id.slice(-4)+' · '+(c.last.n+1)+(c.last.ok?' ✓':'')).join('　')
  $('counts').innerHTML=bars(g)
 }
-function slide(n){if(!unlocked||n<0||n>14||n===cap)return;
- if(n>cap&&[...clients.values()].some(c=>c.last.n<cap||!c.last.ok)&&!confirm(T('Some participants are still working. Open the next screen anyway? They can catch up.','部分参加者未完成，仍要开放下一步吗？')))return;cap=n;shared=false;rev=Date.now();identity.rev=rev;identity.cap=n;localStorage.setItem(build+'host',JSON.stringify(identity));dashboard();broadcast();scrollTo(0,0)}
+function slide(n){if(!currentConsole()||n<0||n>14||n===cap)return;
+ if(n>cap&&[...clients.values()].some(c=>c.last.n<cap||!c.last.ok)&&!confirm(T('Some participants are still working. Open the next screen anyway? They can catch up.','部分参加者未完成，仍要开放下一步吗？')))return;if(!currentConsole())return;cap=n;shared=false;rev=Math.max(rev+1,Date.now());identity.rev=rev;identity.cap=n;localStorage.setItem(build+'host',JSON.stringify(identity));dashboard();broadcast();scrollTo(0,0)}
 async function code(n){return String(parseInt((await digest(build+':'+auth+':'+n)).slice(0,10),16)%100000000).padStart(8,'0')}
 async function release(){
  let expected=cap;
@@ -155,10 +166,10 @@ async function release(){
 }
 function dashboard(){
  if(!unlocked){$('screen').innerHTML=sect(T('Presenter access','主持人登录'),'<form onsubmit="event.preventDefault();login()"><input id=pin type=password autocomplete=off placeholder="Presenter key"><button class=cta>'+T('Unlock','解锁')+'</button></form>');return}
- $('screen').innerHTML='<div class=dark>'+tag('STABLE VISION  /  '+(cap+1)+' of 15')+'<h2>'+L(chapters[cap])+'</h2><p>'+L(notes[cap])+'</p><p id=presence></p><div class=row>'+(cap?btn(T('Previous','上一步'),'slide('+(cap-1)+')'):'')+(cap<14?btn(T('Open next','开放下一步')+' → '+L(chapters[cap+1]),'slide('+(cap+1)+')'):'')+'</div></div>'+sect(T('Invite participants','邀请参与者'),'<div class=row><div id=qr style="width:396px"></div><div style="flex:1;min-width:180px"><p>'+T('Scan once in Safari. Keep this tab open.','使用 Safari 扫码，保持此页面开启。')+'</p><input id=url readonly onclick="this.select()" value="'+esc(invite)+'">'+btn(T('Copy invitation','复制邀请'),"navigator.clipboard.writeText(invite).catch(()=>$('url').select())")+'</div></div>')+'<article><details><summary>'+T('Backup code for this screen','当前屏幕备用码')+'</summary><b class=num id=code></b>'+T('Open next first. Read only the current code aloud.','先开放下一步，仅念出当前章节码。')+'</details></article><p id=roster></p><div id=counts></div>'+btn(shared?T('Hide group results','隐藏统计'):T('Share results (3+ responses)','分享统计（至少3人）'),'shared=!shared;dashboard();broadcast()')+' '+btn(T('Export counts','导出统计'),"download(new Blob([JSON.stringify(groups())]),'group.json')")+'<details><summary>'+T('Running order','会议流程')+'</summary>'+notes.map((x,i)=>'<p>'+(i+1)+' · '+L(x)+'</p>').join('')+'</details>'
+ $('screen').innerHTML='<div class=dark>'+tag('STABLE VISION  /  v1.1.1  /  '+(cap+1)+' of 15')+'<h2>'+L(chapters[cap])+'</h2><p>'+L(notes[cap])+'</p><p id=presence></p><div class=row>'+(cap?btn(T('Previous','上一步'),'slide('+(cap-1)+')'):'')+(cap<14?btn(T('Open next','开放下一步')+' → '+L(chapters[cap+1]),'slide('+(cap+1)+')'):'')+'</div></div>'+sect(T('Invite participants','邀请参与者'),'<div class=row><div id=qr style="width:396px"></div><div style="flex:1;min-width:180px"><p>'+T('Scan once in Safari. Keep this tab open.','使用 Safari 扫码，保持此页面开启。')+'</p><input id=url readonly onclick="this.select()" value="'+esc(invite)+'">'+btn(T('Copy invitation','复制邀请'),"navigator.clipboard.writeText(invite).catch(()=>$('url').select())")+'</div></div>')+'<article><details><summary>'+T('Backup code for this screen','当前屏幕备用码')+'</summary><b class=num id=code></b>'+T('Open next first. Read only the current code aloud.','先开放下一步，仅念出当前章节码。')+'</details></article><p id=roster></p><div id=counts></div>'+btn(shared?T('Hide group results','隐藏统计'):T('Share results (3+ responses)','分享统计（至少3人）'),'shared=!shared;dashboard();broadcast()')+' '+btn(T('Export counts','导出统计'),"download(new Blob([JSON.stringify(groups())]),'group.json')")+'<details><summary>'+T('Running order','会议流程')+'</summary>'+notes.map((x,i)=>'<p>'+(i+1)+' · '+L(x)+'</p>').join('')+'</details>'
  new QRCode($('qr'),{text:invite,width:360,height:360,correctLevel:QRCode.CorrectLevel.L})
  let n=cap;code(n).then(x=>{if(n===cap&&$('code'))$('code').textContent=n?x:'Check-in'})
- $('foot').innerHTML=btn(T('New room','新会议'),"if(confirm('Replace room? Everyone will need a new QR.')){localStorage.removeItem(build+'host');location.reload()}")+' '+btn(T('Lock console','锁定控制台'),"sessionStorage.removeItem(build);location.reload()")
+ $('foot').innerHTML=btn(T('New room','新会议'),"if(currentConsole()&&confirm('Start over at check-in? Everyone must scan the new QR. Save any issued policy first.')&&currentConsole()){localStorage.removeItem(build+'host');location.reload()}")+' '+btn(T('Lock console','锁定控制台'),"sessionStorage.removeItem(build);location.reload()")
  monitor()
 }
 async function login(auto=false){
@@ -166,7 +177,7 @@ async function login(auto=false){
  if(!auth||await digest(auth)!==hostHash){if(!auto)alert(T('Incorrect presenter key','主持人密钥错误'));return}
  sessionStorage.setItem(build,auth);identity=JSON.parse(localStorage.getItem(build+'host')||'null')
  if(!identity){let kp=await sub.generateKey(curve,true,['sign','verify']);identity={pk:await sub.exportKey('jwk',kp.privateKey),pub:hex(await sub.exportKey('raw',kp.publicKey)),key:hex(crypto.getRandomValues(new Uint8Array(16))),cap:0,rev:Date.now()};localStorage.setItem(build+'host',JSON.stringify(identity))}
- signer=await sub.importKey('jwk',identity.pk,curve,false,['sign']);cap=identity.cap;rev=identity.rev;room=identity.key+identity.pub;invite=location.href.split('#')[0]+'#join-'+room
+ identity.owner=hostId;localStorage.setItem(build+'host',JSON.stringify(identity));signer=await sub.importKey('jwk',identity.pk,curve,false,['sign']);cap=identity.cap;rev=identity.rev;room=identity.key+identity.pub;invite=location.origin+location.pathname+'?v=1.1.1#join-'+room
  unlocked=true;dashboard();await wire()
 }
 async function wire(){
@@ -183,7 +194,7 @@ function render(){
  net()
  if(!room&&!d.issued){$('screen').innerHTML=hero('STABLE VISION / 2027',T('Ready to join?','准备好了吗？'),T('Scan the presenter’s QR code or open your invitation in Safari.','请扫描主持人的二维码，或使用 Safari 打开邀请链接。'));$('foot').innerHTML='<label>'+T('Restore issued policy','恢复已签发保单')+'<input type=file accept=".json" onchange="restore(this.files[0])"></label>';return}
  $('screen').innerHTML='<div class=stage>'+tag((stage+1)+' / 15   ·   '+L(chapters[stage]))+'<progress max=15 value="'+(stage+1)+'"></progress>'+page()+'</div>';navigation();if(stage===9)calc();if(stage===12)monthly();if(stage===13)sign()
- $('foot').innerHTML=T('Device ','设备 ')+d.id.slice(-4)+' · '+T('Workshop simulation','模拟活动')
+ $('foot').innerHTML='v1.1.1 · '+T('Device ','设备 ')+d.id.slice(-4)+' · '+T('Workshop simulation','模拟活动')
 }
 async function start(){
  if(!sub){$('screen').textContent='Open the HTTPS GitHub Pages link in Safari.';return}
