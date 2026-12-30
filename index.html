@@ -1,7 +1,12 @@
 <!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#0b2534"><meta name="apple-mobile-web-app-capable" content="yes"><title>FutureSelf • Stable Vision 2027</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f1e8;color:#102e3c;font:17px/1.5 system-ui,sans-serif}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:14px 5%;background:#0a2635;color:#fff}header strong{font:26px Georgia}header i{color:#e2b978}main,footer{max-width:1020px;padding:20px;margin:auto}footer{font-size:14px;color:#526469}button,input,select,textarea{font:inherit;border-radius:10px;border:1px solid #b3c3bf;background:white;color:inherit;padding:12px;min-height:46px;max-width:100%}button{cursor:pointer;font-weight:600;color:#15384a}button:disabled{opacity:.45;cursor:default}button.on,.cta{background:#10605a;border-color:#10605a;color:white}button:active{transform:translateY(1px)}header button,.dark button{background:#f1cc8d;color:#092d38;border:none}input,select,textarea{display:block;width:100%;margin:6px 0 14px}input[type=range]{padding:0;accent-color:#0e695f;margin:0}label{display:block;font-weight:500;margin:8px 0}h1,h2,h3,p{margin:0 0 16px}h1,h2{font:normal clamp(32px,5vw,56px)/1.12 Georgia,serif;letter-spacing:-.025em}h2{font-size:30px}h3{font-size:20px}small,.tag{font-size:13px;letter-spacing:.07em;font-weight:650;text-transform:uppercase}.tag{color:#926226;margin-bottom:12px}.dark .tag{color:#edc887}.dark,section,article{padding:clamp(18px,3vw,36px);background:#fffef9;border-radius:20px;margin:14px 0;overflow-wrap:anywhere}article{background:#e6eee8;padding:16px}.dark{background:linear-gradient(110deg,#092435,#164d54);color:#fff9ec;position:relative;overflow:hidden;isolation:isolate}.hero{padding:6% 5%;min-height:310px}.hero:after{content:"";position:absolute;top:10%;right:-12%;width:47%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 10px,#eaca8655 11px 12px);z-index:-1}.hero h1,.hero p{max-width:70%}.hero h1{font-size:clamp(38px,6.6vw,78px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:14px}.grid>*{min-width:0}.num{font:32px Georgia;display:block}.muted{color:#50696c;font-size:15px}.stamp{display:inline-block;border:4px double currentColor;padding:12px;color:#9d3d2c;font-weight:800;transform:rotate(-3deg);margin:18px 0}.paper{border:6px double #bca06b;text-align:center;border-radius:0}.paper article{text-align:left}canvas#sig.legacy{width:100%;height:136px;touch-action:none;background:white;border:1px dashed #658684;border-radius:10px}progress{accent-color:#10605a;width:100%;height:9px}#manualqr img,#qr img{max-width:100%}#manualqr,#qr{padding:18px;background:white;width:230px;max-width:100%}#stats:empty{display:none}.choice{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;padding:10px 0;border-bottom:1px solid #ddd}.choice span{flex:1;min-width:220px}.choice button{min-width:46px}.error{color:#932e19;font-weight:bold}a{color:inherit}details{margin:14px 0}summary{cursor:pointer}#net{font-size:14px}#net button,footer button{padding:6px 10px;font-size:14px}.stage{animation:enter .45s ease-out}@keyframes enter{from{opacity:0;transform:translateY(12px)}}@media(max-width:600px){main{padding:12px}.hero h1,.hero p{max-width:100%}.hero:after{opacity:.4}.choice span{min-width:100%}.choice button{padding:8px}header strong{font-size:21px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media print{header,footer,button,#nav,#net,details,progress{display:none!important}body{background:white}section{margin:0;padding:16px}}
-.signrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}.signrow>div{min-width:0;display:grid;grid-template-rows:auto 110px auto auto;align-items:end;gap:8px}.signrow p{overflow-wrap:anywhere;max-height:100px;overflow:auto}.ink{width:100%;aspect-ratio:2.75;display:block;background:white;border:1px dashed #68948a;border-radius:12px;touch-action:none}.num{font-size:clamp(21px,3vw,31px)}@media(max-width:560px){.signrow{grid-template-columns:1fr}}select{white-space:normal}button{overflow-wrap:anywhere}</style><body><header><strong><i>✦</i> FutureSelf</strong><small>Stable Vision • 2027</small><button id="lang"></button></header><main><div id="net"></div><div id="screen"></div><div id="stats"></div><div id="nav"></div></main><footer id="foot"></footer>
+.signrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}.signrow>div{min-width:0;display:grid;grid-template-rows:auto 110px auto auto;align-items:end;gap:8px}.signrow p{overflow-wrap:anywhere;max-height:100px;overflow:auto}.ink{width:100%;aspect-ratio:2.75;display:block;background:white;border:1px dashed #68948a;border-radius:12px;touch-action:none}.num{font-size:clamp(21px,3vw,31px)}@media(max-width:560px){.signrow{grid-template-columns:1fr}}select{white-space:normal}button{overflow-wrap:anywhere}.sourceLine,.person{display:grid;grid-template-columns:1.45fr 1fr 1fr .65fr;align-items:center;gap:14px;padding:9px 12px;border-bottom:1px solid #d5e3dc;font-variant-numeric:tabular-nums}
+.sourceLine label{margin:0;min-width:0}.sourceLine>*{overflow-wrap:anywhere;min-width:0}.sourceLine input{margin:0;padding:8px 10px;font-weight:600}.share{display:block;color:#47636a;font-size:13px}.heads{font-weight:bold;background:#153d46;color:#fff9ed;border-radius:9px;padding-block:14px}
+.notice{padding:14px;margin:14px 0;border-radius:10px;font-weight:600}.warn{background:#fff0db;color:#834011}.pass{background:#d9ede4;color:#0e594d}.problem{display:block;color:#923817;font-size:14px;font-weight:500;margin:4px 0 10px;letter-spacing:0;text-transform:none}.heads .problem{color:#ffdfb1}.reviewMessage{display:block;margin-bottom:14px}input[aria-invalid=true],select[aria-invalid=true],canvas[aria-invalid=true]{border-color:#c68a54;background:#fffbf4;margin-bottom:2px}
+.person{grid-template-columns:56px 55px 1fr;font-size:16px;padding:9px;gap:6px}.person b{font-family:monospace}#roster{background:#fff;border-radius:12px;max-height:235px;overflow:auto;margin-top:14px}#roster:empty{display:none}
+@media(max-width:610px){.sourceLine{grid-template-columns:1.25fr 1fr 1fr .65fr;font-size:14px;gap:6px;padding:8px 3px}.sourceLine input{padding:6px;font-size:16px}.share{font-size:12px}}
+</style><body><header><strong><i>✦</i> FutureSelf</strong><small>Stable Vision • 2027</small><button id="lang"></button></header><main><div id="net"></div><div id="screen"></div><div id="stats"></div><div id="nav"></div></main><footer id="foot"></footer>
 <script src="vendor.js"></script><script src="relay.js"></script>
 <script>
 const $=id=>document.getElementById(id),key='svab64a9d281-live',esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),rm=v=>'RM '+Math.round(v).toLocaleString('en-MY'),uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>v.toString(16).padStart(2,'0')).join('')
@@ -14,12 +19,12 @@ const chapters=['Check-in|签到','31 Dec 2027|2027年12月31日','File a claim|
 function save(){try{localStorage.setItem(key,JSON.stringify(d));localStorage.svlang=lang?'zh':'en'}catch{localOK=false;net()}}
 function init(){d.id??=uid();d.r??=[];d.q??=[];d.reviews??={};save()}
 function go(n){if(!d.issued&&(n>cap||!room))return;stage=n;d.page=n;save();render();scrollTo(0,0);report()}
-function set(k,v){if(!d.issued&&(stage<13||k==='hire')&&v!==d[k])clearMarks();if(k==='witness'&&d.wSig&&v!==d[k]){delete d.wSig;$('wSig').getContext('2d').clearRect(0,0,880,320)}d[k]=v;if(k==='control')d['action'+d.r[0]]=v;save();info();clearTimeout(window.syncReport);window.syncReport=setTimeout(report,180)}
+function set(k,v){if(!d.issued&&(stage<13||k==='hire')&&v!==d[k])clearMarks();if(k==='witness'&&d.wSig&&v!==d[k]){delete d.wSig;$('wSig').getContext('2d').clearRect(0,0,880,320)}d[k]=v;if(k==='control')d['action'+d.r[0]]=v;save();info();navigation();clearTimeout(window.syncReport);window.syncReport=setTimeout(report,180)}
 document.addEventListener('input',e=>{if(e.target.dataset.k)set(e.target.dataset.k,e.target.value)})
 $('lang').onclick=()=>{lang=!lang;save();render()}
 function rank(i){if(d.r.length===3&&!d.r.includes(i))return;clearMarks();delete d.control;delete d.signalChoice;if(d.r.includes(i))d.r=d.r.filter(x=>x!==i);else if(d.r.length<3)d.r.push(i);save();render();report()}
 function rate(i,n){d.q[i]=n;save();render();report()}
-function pick(k,arr){return '<div class="row">'+arr.map((x,i)=>btn(L(x),"set('"+k+"','"+i+"');render()",d[k]===String(i)?'on':'')).join('')+'</div>'}
+function pick(k,arr){return '<div class="row" data-choice="'+k+'">'+arr.map((x,i)=>btn(L(x),"set('"+k+"','"+i+"');render()",d[k]===String(i)?'on':'')).join('')+'</div>'}
 function scores(){return dims.map((_,i)=>+d.q[i*2]+ +d.q[i*2+1])}
 function rating(){let x=sum(scores());return L(x>=45?'Preferred|优选':x>=38?'Standard|标准':x>=30?'Loading|附加条件':x>=20?'Postponed|延期':'Declined|暂未通过')}
 const weak=()=>dims[scores().indexOf(Math.min(...scores()))]
@@ -38,33 +43,143 @@ const actions=[
 ['Test a second channel|测试备用渠道','Review affordability early|先了解负担能力'],
 ['Review early warnings with a peer|与伙伴检视预警','Schedule a monthly check-in|安排每月检视']]
 const accountability=['I would hire myself|我会聘请自己','With monthly supervision|需要每月监督','I have doubts|信心不足','I need support|我需要支援']
-const stat=(l,x)=>box(L(l),'<b class=num>'+x+'</b>'),hint=s=>'<p class=muted>'+L(s)+'</p>',number=(k,l)=>field(k,L(l),'number'),select=(k,l,options)=>'<label>'+L(l)+'<select data-k="'+k+'"><option value="">'+T('Choose…','请选择…')+'</option>'+options.map((x,i)=>'<option value="'+i+'" '+(String(i)===d[k]?'selected':'')+'>'+L(x)+'</option>').join('')+'</select></label>',list=(a,k)=>grid(a.map((x,i)=>number(k+i,x)).join('')),total=(a,k)=>sum(a.map((_,i)=>val(k+i))),sample=()=>Math.min(10,val('customers')),avg=()=>val('cases')?val('y26')/val('cases'):0,rateNow=()=>val('f0')?100*val('f4')/val('f0'):0,forecast=()=>val('visits')*val('ratio')*.12*val('size'),enough=()=>cents(forecast())>=cents(d.target),stretch=()=>!avg()||!rateNow()||!val('visits26')||val('visits')>val('visits26')*1.25||val('ratio')>rateNow()*1.25||val('size')>avg()*1.25||val('target')>val('y26')*1.25
+const stat=(l,x)=>box(L(l),'<b class=num>'+x+'</b>'),hint=s=>'<p class=muted>'+L(s)+'</p>',number=(k,l)=>field(k,L(l),'number'),select=(k,l,options)=>'<label>'+L(l)+'<select data-k="'+k+'"><option value="">'+T('Choose…','请选择…')+'</option>'+options.map((x,i)=>'<option value="'+i+'" '+(String(i)===d[k]?'selected':'')+'>'+L(x)+'</option>').join('')+'</select></label>',list=(a,k)=>grid(a.map((x,i)=>number(k+i,x)).join('')),total=(a,k)=>sum(a.map((_,i)=>val(k+i))),avg=()=>val('cases')?val('y26')/val('cases'):0,rateNow=()=>val('f0')?100*val('f4')/val('f0'):0,forecast=()=>val('visits')*val('ratio')*.12*val('size'),enough=()=>cents(forecast())>=cents(d.target),stretch=()=>!avg()||!rateNow()||!val('visits26')||val('visits')>val('visits26')*1.25||val('ratio')>rateNow()*1.25||val('size')>avg()*1.25||val('target')>val('y26')*1.25
 const stepNames=['Identify new introductions|开发新转介绍','Improve discovery|改善需求分析','Review proposals|复盘建议书','Check application follow-up|检视申请跟进']
 function loss(){let a=funnel.slice(1).map((_,i)=>val('f'+i)-val('f'+(i+1)));return a.indexOf(Math.max(...a))}
 function prevention(i){return L(actions[d.r[i]][val('action'+d.r[i])])+' · '+d['freq'+d.r[i]]+T(' / month',' 次/月')}
 function salesOK(){return funnel.every((_,i)=>whole('f'+i)&&(i?val('f'+i)<=val('f'+(i-1)):val('f0')<=20))}
-function check(n){
-switch(n){
-case 0:return valid('name')&&amt('target')&&cents(d.target)>0&&cents(d.target)/100===val('target')
-case 2:return d.r.length===3&&(!d.r.includes(7)||valid('other'))
-case 3:return valid('repeat')&&valid('act')&&filled('signalChoice')
-case 5:return valid('control')
-case 6:return ['years','cases','customers','visits26'].every(whole)&&['y25','y26'].every(num)&&val('customers')<=val('cases')&&(!val('y26')||val('cases')>0)
-case 7:return filled('driver')
-case 8:return filled('pool')&&filled('channel')&&sources.every((_,i)=>whole('s'+i))&&total(sources,'s')===sample()&&whole('leads')&&val('leads')>0
-case 9:return salesOK()&&(val('f0')===val('f4')||filled('why'))
-case 10:return times.every((_,i)=>num('h'+i))&&total(times,'h')<=168&&total(times,'h')>0&&filled('simplify')&&filled('day')&&num('hours')&&val('hours')>0&&val('hours')<=total(times,'h')-val('h0')-val('h1')
-case 11:return amt('visits')&&whole('visits')&&amt('ratio')&&val('ratio')<=100&&amt('size')&&forecast()<=1e12&&(!stretch()||textOK('proof'))
-case 12:return enough()&&d.r.every(x=>filled('action'+x)&&whole('freq'+x)&&val('freq'+x)>0)&&textOK('first')&&filled('fix')
-case 13:return Array.from({length:13},(_,i)=>i).every(check)&&filled('hire')&&!!d.sig&&(!filled('witness')&&!d.wSig||textOK('witness')&&!!d.wSig&&d.witness.trim().toLowerCase()!==d.name.trim().toLowerCase())
-default:return true}}
-function errors(n){return L(({6:'Enter all figures, including zeros. New customers cannot exceed placed cases. Positive production needs a case count.|请填全部数字，没有请填0。新客户不能多于生效件数。',8:'Allocate the sample exactly. Select a channel and a positive monthly count.|请分配全部客户，选择渠道及每月数量。',9:'Enter 0–20 appointments. Each step must be no larger than the previous step. Choose a reason for any loss.|请填0至20次会面，后一步不能大于前一步，说明流失原因。',10:'Check weekly hours and choose a realistic time block.|请检查每周工时及可腾出时段。',11:'Check the numbers and describe how you will validate a stretch assumption.|请检查数据并说明如何验证增长假设。',12:'Close the projected gap, select three actions and set the first step.|请补足预计差额，选三项行动及第一步。',13:'Choose an answer and sign. For a witness, enter a different name and their signature, or leave both blank. Check earlier answers if you went back.|请选择答案并签名。见证人姓名须不同并签名，或两项都留空。若返回修改过，请检查前面的答案。'})[n]||'Complete the highlighted step first. Use a positive target with at most two decimals.|请先完成本步骤。目标须为正数，最多两位小数。')}
+const reason={
+ missing:'Required fields|尚有必填项',choose:'Selection needed|请选择',number:'Check numeric entries|检查数字',over:'Allocation too high|分配人数过多',under:'Allocation incomplete|人数未分配完',plan:'Set acquisition targets|设定获客目标',history:'Check case counts|核对件数',order:'Check funnel order|核对流程人数',time:'Check weekly hours|检查工时',gap:'Review projection|检视预计业绩',proof:'Evidence needed|补充依据',sign:'Signature needed|尚未签名',witness:'Complete witness details|完成见证资料',previous:'Earlier step changed|检查之前的步骤',issue:'Awaiting issue|待签发',done:'Ready|已完成',issued:'Issued|已签发',read:'No input required|无需填写'}
+const sourceCount=k=>filled(k)?whole(k):true,planned=()=>total(sources,'t'),baseCount=()=>total(sources,'s'),allocationGap=()=>baseCount()-val('customers')
+function allocationMessage(){
+ let g=allocationGap(),a=baseCount()+' / '+val('customers')
+ return a+' · '+(g>0?T('Reduce by ','请减少 ')+g:g<0?T('Still to allocate ','还需分配 ')+(-g):T('Allocation complete','已分配完毕'))
+}
+function acquisition(){
+ let rows=sources.map((s,i)=>'<div class="sourceLine"><div>'+L(s)+'</div>'+['s','t'].map((prefix,j)=>'<label><input data-k="'+prefix+i+'" aria-label="'+(2026+j)+' '+L(s)+'" type="number" inputmode="numeric" min="0" step="1" placeholder="0" value="'+esc(d[prefix+i])+'"><span class=share id="'+prefix+'pc'+i+'"></span></label>').join('')+'<b id="gain'+i+'"></b></div>').join('')
+ return sect(T('Where will growth come from?','客户增长从哪里来？'),grid(select('basis','2026 source breakdown|2026 客源记录',['Actual|实际','Estimated|估算'])+select('pool','People you can approach in 30 days|30天内可接触人数',['0–4','5–10','11–20','21–30','31+','Unknown|不清楚']))+
+ '<p>'+T('You declared ','你在第7页填写了 ')+ '<strong>'+val('customers')+'</strong>'+T(' new clients in 2026. Count each once by their original source. Enter 2027 targets alongside. Blank counts as zero.',' 位2026年新客户。按首次来源分配，每人只计一次。右栏填2027年目标。空白按0计算。')+'</p>'+
+ '<div class="sourceLine heads"><div>'+T('Source','客源')+'</div><div id=basislabel>2026</div><div>'+T('2027 goal','2027目标')+'</div><div>'+T('Change','增减')+'</div></div>'+rows+
+ '<div class="sourceLine heads"><div>'+T('Total','总数')+'</div><b id=sum26></b><b id=sum27></b><b id=gainAll></b></div><div id=results></div>'+
+ btn(T('Edit 2026 client count','修改2026客户人数'),'go(6)')+
+ '<article id=probe></article>'+select('focus','Which source gets your time first?|优先开拓哪个渠道？',sources)+field('experiment',T('What will you do differently, and what help will you need?','你会如何改变做法？需要什么资源？'),'text','',96)+
+ grid(select('channel','If your largest source dries up, what will you try?|最大客源中断时，你会尝试什么？',channels)+number('leads','New conversations per month|每月新对话目标')))
+}
+function signed(x){return x>0?'+'+x:String(x)}
+function acquisitionInfo(){
+ const a=baseCount(),b=planned(),delta=b-a,validRows=sources.every((s,i)=>sourceCount('s'+i)&&sourceCount('t'+i))
+ $('basislabel').textContent=d.basis==='1'?T('2026 est.','2026估算'):T('2026 actual','2026实际')
+ sources.forEach((s,i)=>{
+  $('spc'+i).textContent=validRows?ratio(val('s'+i),val('customers')):'—'
+  $('tpc'+i).textContent=validRows?ratio(val('t'+i),b):'—'
+  $('gain'+i).textContent=validRows?signed(val('t'+i)-val('s'+i)):'—'
+ })
+ $('sum26').textContent=validRows?a:'—';$('sum27').textContent=validRows?b:'—';$('gainAll').textContent=validRows?signed(delta):'—'
+ let good=validRows&&!allocationGap()
+ $('results').className=good?'notice pass':'notice warn'
+ $('results').textContent=!validRows?L(reason.number):allocationMessage()+(good&&b>0?' · '+(a?T('Growth ','增长率 ')+(delta>0?'+':'')+change(b,a):T('First year of acquisition','首年获客')):'')
+ let gaps=sources.map((s,i)=>({s:L(s),a:val('s'+i),b:val('t'+i)})).filter(x=>x.b>x.a).sort((x,y)=>(y.b-y.a)-(x.b-x.a))
+ $('probe').textContent=!good?T('Match the 2026 total to see your growth questions.','2026总人数一致后显示增长问题。'):!b?T('Set a 2027 target in at least one source.','请至少在一个渠道填入2027目标。'):gaps.length?gaps.slice(0,2).map(x=>x.s+' · '+x.a+' → '+x.b+'  '+(x.a?T('How will you win '+(x.b-x.a)+' more clients?','如何多争取 '+(x.b-x.a)+' 位客户？'):T('How will you find the first client?','如何找到第一位客户？'))).join('  '):T('Which relationships will you maintain, even with a lower or flat target?','即使目标持平或降低，你仍会维系哪些关系？')
+}
+function audit(n){
+ let bad=[],count=0
+ function rule(ok,k,code,label){count++;if(!ok)bad.push({k,code,msg:L(label)})}
+ const choose=k=>rule(filled(k),k,'choose','Choose an option.|请选择一项。')
+ const positive=(k,int=false)=>rule(amt(k)&&(!int||whole(k)),k,'number',int?'Enter a whole number above 0.|请输入正整数。':'Enter an amount above 0.|请输入大于0的数值。')
+ const numeric=(k,int=true)=>rule(int?whole(k):num(k),k,'number',int?'Enter a whole number, including 0.|请输入非负整数。':'Enter 0 or more.|请填0或以上。')
+ const phrase=k=>rule(textOK(k),k,'missing','Add at least two characters.|请至少输入两个字符。')
+ switch(n){
+ case 0:rule(valid('name'),'name','missing','Enter a first name or alias.|请输入名字或昵称。');rule(amt('target')&&cents(d.target)>0&&cents(d.target)/100===val('target'),'target','number','Enter a positive RM target with up to two decimals.|请输入正数金额，最多两位小数。');break
+ case 2:for(let i=1;i<=3;i++)rule(d.r.length>=i,'risks','choose',T('Choose '+(3-d.r.length)+' more in order.','按顺序再选 '+(3-d.r.length)+' 项。'));if(d.r.includes(7))rule(valid('other'),'other','missing','Describe this risk.|请说明风险。');break
+ case 3:['repeat','act','signalChoice'].forEach(choose);break
+ case 5:choose('control');break
+ case 6:
+  for(let k of ['years','y25','y26','cases','customers','visits26']){
+   if(k==='customers'&&whole(k)&&whole('cases')&&val(k)>val('cases'))rule(false,k,'history','New clients cannot exceed placed cases.|新客户不可多于生效件数。')
+   else if(k==='cases'&&val('y26')>0&&!val(k))rule(false,k,'history','Positive production requires at least one case.|有业绩时至少需一件。')
+   else numeric(k,!k.startsWith('y'))
+  }break
+ case 7:choose('driver');break
+ case 8:{
+  let sane=true
+  for(let pre of ['s','t'])sources.forEach((x,i)=>{let k=pre+i;if(!sourceCount(k)){sane=false;rule(false,k,'number','Use whole numbers of 0 or more.|请输入非负整数。')}})
+  if(sane)rule(!allocationGap(),'results',allocationGap()>0?'over':'under',allocationMessage())
+  rule(planned()>0,'sum27','plan','Set at least one positive 2027 target.|至少填一个正数目标。')
+  ;['basis','pool','focus','channel'].forEach(choose);phrase('experiment');positive('leads',true);break}
+ case 9:
+  funnel.forEach((x,i)=>{let k='f'+i,prev='f'+(i-1)
+   if(whole(k)&&!i&&val(k)>20)rule(false,k,'order','Use at most 20 appointments.|最多填20次会面。')
+   else if(i&&whole(k)&&whole(prev)&&val(k)>val(prev))rule(false,k,'order',T('Cannot exceed ','上限为 ')+val(prev)+' · '+L(funnel[i-1]))
+   else numeric(k)})
+  if(val('f0')!==val('f4'))choose('why');break
+ case 10:{
+  times.forEach((_,i)=>numeric('h'+i,false));let a=total(times,'h'),possible=sum(times.slice(2).map((_,i)=>val('h'+(i+2))))
+  rule(a>0&&a<=168,'results','time','Weekly total must be above 0 and at most 168 hours.|每周合计需大于0且不超过168小时。')
+  choose('simplify');choose('day')
+  rule(num('hours')&&val('hours')>0&&val('hours')<=possible+1e-8,'hours','time',possible?T('Enter more than 0 and up to ','请输入大于0且不超过 ')+Number(possible.toFixed(2))+T(' non-sales hours.',' 小时。'):T('Identify non-sales hours you can free up first.','请先找出能腾出的非销售时间。'));break}
+ case 11:positive('visits',true);rule(amt('ratio')&&val('ratio')<=100,'ratio','number','Enter a rate above 0 and up to 100%.|成交率须大于0且不超过100%。');positive('size');if(forecast()>1e12)rule(false,'results','number','Check the projected amount.|请检查预计金额。');if(stretch())rule(textOK('proof'),'proof','proof','Describe evidence or a 30-day test.|说明依据或30天试行计划。');break
+ case 12:if(!enough()){rule(false,'','gap','Review the shortfall before signing.|请先处理差额。');break}
+ d.r.forEach(x=>{choose('action'+x);positive('freq'+x,true)});choose('fix');phrase('first');break
+ case 13:{
+  let prev=Array.from({length:13},(_,i)=>i).find(i=>!audit(i).ok)
+  if(prev!==undefined)rule(false,'','previous',T('Check screen ','请检视第 ')+(prev+1))
+  choose('hire');rule(!!d.sig,'sig','sign','Sign in the policyholder box.|请持有人签名。')
+  if(filled('witness')||d.wSig){rule(textOK('witness')&&String(d.witness).trim().toLowerCase()!==String(d.name).trim().toLowerCase(),'witness','witness','Use a different name or initials, at least two characters.|见证人姓名须不同，至少两个字符。');rule(!!d.wSig,'wSig','witness','Add the witness signature or remove the name.|请见证人签名或清除姓名。')}break}
+ case 14:rule(d.issued,'','issue','Return to signing to issue your policy.|返回签名页签发保单。');break
+ }
+ let ok=!bad.length
+ return {bad,ok,percent:ok?100:Math.floor(100*(count-bad.length)/count),code:ok?(n===14?'issued':count?'done':'read'):bad[0].code}
+}
+function check(n){return audit(n).ok}
+function markFields(){
+ const root=$('screen')
+ root.querySelectorAll('.problem').forEach(x=>x.remove())
+ root.querySelectorAll('[aria-invalid]').forEach(x=>{x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby')})
+ let a=audit(stage),seen=new Set()
+ for(let {k,msg} of a.bad){
+  if(!k||seen.has(k)||k==='results'&&stage===8)continue
+  seen.add(k)
+  let el=root.querySelector('[data-k="'+k+'"],[data-choice="'+k+'"]')||$(k)
+  if(!el)continue
+  let tip=document.createElement('span');tip.className='problem';tip.textContent=msg;tip.id='problem-'+k
+  el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',tip.id)
+  el.insertAdjacentElement('afterend',tip)
+ }
+}
+function reviewFeedback(){
+ let el=$('prod');if(!el||!$('reviewTip'))return
+ let bad=!el.validity.valid||el.value.trim()===''
+ el.setAttribute('aria-invalid',String(bad))
+ $('reviewTip').textContent=bad?T('Enter production of RM0 or more, up to two decimals.','请填0或以上业绩，最多两位小数。'):T('Ready to save.','可以保存。')
+ $('reviewTip').className=bad?'problem reviewMessage':'reviewMessage'
+}
+function navigation(){
+ if(host||!room&&!d.issued)return
+ let locked=stage>=cap,a=audit(stage);markFields()
+ if(stage===14){$('nav').innerHTML='<div class="notice pass">'+T('Policy issued · Save a private backup','保单已签发 · 请保存个人备份')+'</div>';reviewFeedback();return}
+ let title=a.ok?(a.code==='read'?T('No input required','无需填写'):T('Completed','已完成')):(a.bad.length+T(' checks left',' 项待完成')+' · '+esc(a.bad[0].msg))
+ let note=a.ok?(locked?T('Waiting for presenter','等待主持人'):stage===13?T('Confirm to issue','确认签发'):T('Continue when ready','可继续下一步')):''
+ $('nav').innerHTML='<div role=status class="notice '+(a.ok?'pass':'warn')+'">'+title+(note?' · '+note:'')+'</div><div class=row>'+(stage?btn(T('Back','返回'),'go('+(stage-1)+')'):'')+(!a.ok?btn(T('Review fields','检查填写内容'),'showFirst()'):!locked?btn(stage===13?T('Issue policy','签发保单'):T('Continue','继续')+' →','advance()','cta'):'')+'</div>'+(locked&&cap<14?'<p>'+btn(T('Enter chapter code','输入章节码'),'release()')+'</p>':'')
+}
+function showFirst(){
+ let a=audit(stage);if(a.code==='previous'){go(Array.from({length:13},(_,i)=>i).find(i=>!check(i)));return}
+ let k=a.bad[0]?.k
+ let el=k&&($('screen').querySelector('[data-k="'+k+'"],[data-choice="'+k+'"]')||$(k))
+ ;(el||$('screen')).scrollIntoView({block:'center'})
+}
+function rosterLine(c){
+ let v=c.last,s=Number.isInteger(v.percent)?Math.min(100,Math.max(0,v.percent)):v.ok?100:0
+ let label=v.ok?(v.n===14?reason.issued:reason.done):Object.hasOwn(reason,v.code)?reason[v.code]:reason.missing
+ let info=v.n!==cap?T('On screen ','当前页 ')+(v.n+1)+' · ':''
+ return '<div class="person"><b>'+esc(v.id.slice(-4))+'</b><span>'+s+'%</span><span>'+info+L(label)+'</span></div>'
+}
+
 function clearMarks(){delete d.sig;delete d.wSig}
 const fixOpts=['Schedule an extra review block|增设检视时段','Review lost cases with a colleague|与伙伴复盘流失个案','Test another source of leads|尝试第二个客源渠道']
 function info(){
 let o=$('results');if(!o)return
 if(stage===6)o.innerHTML=grid(stat('Average case • 2026|2026 平均每单',avg()?money(avg()):'—')+stat('Monthly premium • 2027|2027 每月保费',monthlyDue()))
-if(stage===8){let a=sources.map((_,i)=>val('s'+i));o.innerHTML=box(T('Allocated','已分配'),sum(a)+' / '+sample()+' · '+(sample()&&sum(a)===sample()?L(sources[a.indexOf(Math.max(...a))])+' '+ratio(Math.max(...a),sample()):T('Use 0 for unused sources.','没有请填 0。')))}
+if(stage===8)acquisitionInfo()
 if(stage===9){o.innerHTML=salesOK()&&val('f0')?box(T('Overall conversion','总成交率'),ratio(val('f4'),val('f0'))+'<br>'+funnel.slice(1).map((x,i)=>L(x)+' '+ratio(val('f'+(i+1)),val('f'+i))).join(' · ')+(val('f4')<val('f0')?'<br>'+T('Largest drop','最大流失')+' · '+L(funnel[loss()])+' → '+L(funnel[loss()+1]):'')):hint('Use the same appointments throughout. Enter zero if there is no history.|使用同一批会面。没有记录请填0。');$('whybox').hidden=val('f0')===val('f4')}
 if(stage===10)o.innerHTML=box(T('Hours accounted for','已分配时数'),total(times,'h')+' / 168 · '+T('Prospecting and sales ','开发及销售 ')+ratio(val('h0')+val('h1'),total(times,'h')))
 if(stage===11){let gap=Math.max(0,cents(d.target)-cents(forecast()))/100;o.innerHTML=grid(stat('Projected annual production|预计全年业绩',money(forecast()))+stat('Shortfall|差额',money(gap)))+hint('Illustration only. Match case sizes to client needs and affordability.|仅供模拟。建议须配合客户需要及预算。');$('proofbox').hidden=!stretch()}}
@@ -83,7 +198,7 @@ let m=val('target')/12,need=avg()&&rateNow()?Math.ceil(m*100/avg()/rateNow()):0
 switch(n){
 case 6:return sect(T('Underwrite your ambition','为目标核保'),hint('Use the same RM production measure throughout. Enter 0 where you have no history.|统一使用相同的令吉业绩指标。没有记录请填0。')+grid(number('years','Years in business|从业年数')+number('y25','2025 production (RM)|2025 业绩（RM）')+number('y26','2026 production (RM)|2026 业绩（RM）')+number('cases','2026 placed cases|2026 生效件数')+number('customers','2026 new clients|2026 新客户')+number('visits26','Typical appointments per month|每月常规会面次数'))+'<div id=results></div>')
 case 7:return sect(T('What will change in 2027?','2027年有什么改变？'),grid(stat('2025 → 2026',change(d.y26,d.y25))+stat('2026 → target|2026 → 目标',change(d.target,d.y26))+stat('Additional production|需增加的业绩',money(Math.max(0,d.target-d.y26))))+box(T('Monthly premium payable','每月应缴保费'),money(d.target)+' ÷ 12 = '+monthlyDue())+hint('Which change can you justify with something you have already tried?|根据过去的尝试，你最有把握改变哪一点？')+pick('driver',[...titles,'I need to test this first|需要先验证']))
-case 8:return sect(T('Where will the next five come from?','下五位客户从哪里来？'),select('pool','People you can approach in 30 days|30天内可接触人数',['0–4','5–10','11–20','21–30','31+','Unknown|不清楚'])+tag(T('Allocate your latest ','分配近期客户人数 ')+sample()+T(' new clients from 2026','（2026年）'))+list(sources,'s')+'<div id=results></div>'+select('channel','If your biggest source dried up, what would you try?|最大客源中断时，你会尝试什么？',channels)+number('leads','New conversations per month|每月新对话目标'))
+case 8:return acquisition()
 case 9:return sect(T('Where did clients drop out?','客户在哪一步流失？'),hint('Follow up to 20 recent, concluded opportunities. Count each once at every stage reached.|回看最近最多20次已结束的商谈，每个达到的阶段计一次。')+list(funnel,'f')+'<div id=results></div><div id=whybox>'+select('why','What was the main reason?|最主要原因？',['No urgency|没有紧迫性','Budget|预算','Already covered|已有保障','Family decision|家庭决定','Lost contact|失去联系','Underwriting|核保','I never asked|我没有问过'])+'</div>')
 case 10:return sect(T('Where did last week go?','上周时间去了哪里？'),hint('Enter hours once per activity. Include zeros.|每项输入小时数，避免重复。没有请填0。')+list(times,'h')+'<div id=results></div>'+select('simplify','How will you free up time?|如何腾出时间？',simplifyOpts)+grid(number('hours','Hours to recover weekly|每周腾出小时')+select('day','Which day will you reserve?|预留哪天？',days)))
 case 11:{
@@ -107,7 +222,7 @@ if(d[k]){let im=new Image;im.onload=()=>p.drawImage(im,0,0,c.width,c.height);im.
 function pos(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
 c.onpointerdown=e=>{if(active!==null)return;active=e.pointerId;c.setPointerCapture(active);moved=false;p.beginPath();p.moveTo(...pos(e))}
 c.onpointermove=e=>{if(active!==e.pointerId)return;p.lineTo(...pos(e));p.stroke();moved=true}
-c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(active===e.pointerId){active=null;if(moved){d[k]=c.toDataURL();save();report()}}}}
+c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(active===e.pointerId){active=null;if(moved){d[k]=c.toDataURL();save();navigation();report()}}}}
 function statement(i){
 let missing=[],paid=0
 for(let j=0;j<=i;j++){let row=d.reviews[j];if(row)paid+=cents(row.prod);else missing.push(mon(j))}
@@ -117,8 +232,8 @@ return grid(stat('Cumulative due|累计应缴',money(due(i+1)/100))+stat('Record
 }
 function policy(){
 let r=d.reviews[month]
-return '<section class=paper>'+tag('STABLE VISION / '+esc(d.no))+'<h1>'+T('Success Assurance','事业成功保单')+' 2027</h1><h2>'+esc(d.name)+'</h2>'+grid(stat('Sum assured • target|保额 • 目标',money(d.target))+stat('Monthly premium payable|每月应缴保费',monthlyDue()))+hint('Due at each month-end in actual production. Workshop only. No insurance coverage.|每月底以实际业绩结算。仅限模拟，无保险保障。')+signatures(true)+btn(T('Download two-page PDF','下载两页 PDF'),'blueprint()','cta')+' '+btn(T('Save private backup','保存个人备份'),'backup()')+'</section>'+sect(T('Have you paid this month’s premium?','这个月的保费交了吗？'),hint('✓ Recorded. Enter 0 for a zero month. Cumulative totals include credits and rounding. Back up after saving.|✓ 已记录。没有业绩请填0。累计额计入盈余及四舍五入。保存后请备份。')+'<div class=row>'+Array.from({length:12},(_,i)=>btn(mon(i)+(d.reviews[i]?' ✓':''),'month='+i+';render();$("review").scrollIntoView()',i===month?'on':'')).join('')+'</div><article id=review><h2>'+mon(month)+' 2027</h2>'+T('Due this month ','本月应缴 ')+money((due(month+1)-due(month))/100)+'<form onsubmit="recordMonth(event)"><label>'+T('Actual production (RM)','实际业绩（RM）')+'<input required id=prod type=number step=.01 min=0 max=999999999 value="'+(r?.prod??'')+'"></label><label>'+T('Next adjustment (optional)','下月调整（可选）')+'<input id=note maxlength=100 value="'+esc(r?.note)+'"></label><button class=cta>'+T('Save assessment','保存评估')+'</button></form></article>'+statement(month))}
-function recordMonth(e){e.preventDefault();d.reviews[month]={prod:+$('prod').value,count:0,note:$('note').value};save();render();$('review').scrollIntoView()}
+return '<section class=paper>'+tag('STABLE VISION / '+esc(d.no))+'<h1>'+T('Success Assurance','事业成功保单')+' 2027</h1><h2>'+esc(d.name)+'</h2>'+grid(stat('Sum assured • target|保额 • 目标',money(d.target))+stat('Monthly premium payable|每月应缴保费',monthlyDue()))+hint('Due at each month-end in actual production. Workshop only. No insurance coverage.|每月底以实际业绩结算。仅限模拟，无保险保障。')+(d.version==='1.2.2'?'<details><summary>'+T('2026 → 2027 customer acquisition plan','2026 → 2027 获客计划')+'</summary>'+sources.map((s,i)=>'<div class=row><span>'+L(s)+'</span><b>'+val('s'+i)+' → '+val('t'+i)+'</b></div>').join('')+box(T('Priority','优先渠道')+' · '+L(sources[d.focus]),esc(d.experiment))+'</details>':'')+signatures(true)+btn(T('Download two-page PDF','下载两页 PDF'),'blueprint()','cta')+' '+btn(T('Save private backup','保存个人备份'),'backup()')+'</section>'+sect(T('Have you paid this month’s premium?','这个月的保费交了吗？'),hint('✓ Recorded. Enter 0 for a zero month. Cumulative totals include credits and rounding. Back up after saving.|✓ 已记录。没有业绩请填0。累计额计入盈余及四舍五入。保存后请备份。')+'<div class=row>'+Array.from({length:12},(_,i)=>btn(mon(i)+(d.reviews[i]?' ✓':''),'month='+i+';render();$("review").scrollIntoView()',i===month?'on':'')).join('')+'</div><article id=review><h2>'+mon(month)+' 2027</h2>'+T('Due this month ','本月应缴 ')+money((due(month+1)-due(month))/100)+'<form onsubmit="recordMonth(event)"><label>'+T('Actual production (RM)','实际业绩（RM）')+'<input required id=prod oninput="reviewFeedback()" aria-describedby=reviewTip type=number step=.01 min=0 max=999999999 value="'+(r?.prod??'')+'"></label><span id=reviewTip></span><label>'+T('Next adjustment (optional)','下月调整（可选）')+'<input id=note maxlength=100 value="'+esc(r?.note)+'"></label><button class=cta>'+T('Save assessment','保存评估')+'</button></form></article>'+statement(month))}
+function recordMonth(e){e.preventDefault();if(!$('prod').validity.valid){reviewFeedback();return}d.reviews[month]={prod:+$('prod').value,count:0,note:$('note').value};save();render();$('review').scrollIntoView()}
 async function blueprint(){
 let c=document.createElement('canvas');c.width=1240;c.height=1754
 let p=c.getContext('2d'),doc=new jspdf.jsPDF(),ink='#0b2e3c',gold='#926123',jade='#0e605c',milk='#fffdf6',mist='#e6efea'
@@ -141,19 +256,23 @@ for(let [i,k] of ['sig','wSig'].entries()){
 add();doc.addPage();basePage(2,T('My business plan','我的事业计划'))
 function row(y,i,a,b,c){rect(96,y,1048,66,i===0?jade:i%2?mist:milk);[a,b,c].forEach((s,j)=>line([118,782,1120][j],y+43,s,25,i?ink:milk,[355,290,300][j],j?'right':'left'))}
 ;[['Production plan|业绩计划','2026','2027'],['Annual production|年度业绩',money(d.y26),money(d.target)],['Monthly average|月均业绩',money(d.y26/12),monthlyDue()],['Appointments / month|每月会面',d.visits26,d.visits],['Conversion • sample|成交率 • 样本',ratio(d.f4,d.f0),d.ratio+'%'],['Average case|平均每单',avg()?money(avg()):'—',money(d.size)]].forEach(([a,b,c],i)=>row(328+i*66,i,L(a),b,c))
-line(100,787,T('Projected production','预计全年业绩')+'  '+money(forecast()),31,jade)
-line(100,859,T('Three risks and my responses','三项风险与行动'),34,ink,1000,'left','Georgia')
-d.r.forEach((x,i)=>{line(100,918+i*69,(i+1)+'   '+(x===7?d.other:L(risk[x])),25,gold,426);line(550,918+i*69,prevention(i),25,ink,585)})
+if(d.version==='1.2.2'){
+ line(100,774,T('New clients','新客户')+'   '+val('customers')+(d.basis==='1'?T(' est.',' 估算'):'')+' → '+planned()+'    /    '+L(sources[d.focus])+'   '+val('s'+d.focus)+' → '+val('t'+d.focus),27,jade)
+ line(100,823,d.experiment,24,ink,1040)
+}else line(100,787,T('Projected production','预计全年业绩')+'  '+money(forecast()),31,jade)
+line(100,881,T('Three risks and my responses','三项风险与行动'),34,ink,1000,'left','Georgia')
+d.r.forEach((x,i)=>{line(100,935+i*65,(i+1)+'   '+(x===7?d.other:L(risk[x])),25,gold,426);line(550,935+i*65,prevention(i),25,ink,585)})
 line(100,1140,T('Monthly outreach','每月拓展')+'   ·   '+d.leads+'   ·   '+L(channels[d.channel]),27,jade)
 line(100,1200,T('Weekly time','每周时段')+'   ·   '+L(days[d.day])+'   ·   '+d.hours+' h   ·   '+L(simplifyOpts[d.simplify]),27,ink)
 line(100,1260,T('Recovery','追赶行动')+'   ·   '+L(fixOpts[d.fix]),27,ink)
-line(100,1358,T('Cumulative premium due','累计应缴保费'),34,ink,1000,'left','Georgia')
+if(d.version==='1.2.2')line(100,1316,T('Projected production','预计全年业绩')+'   '+money(forecast()),27,jade)
+line(100,1370,T('Cumulative premium due','累计应缴保费'),34,ink,1000,'left','Georgia')
 ;[3,6,9,12].forEach((n,i)=>{let x=96+263*i;rect(x,1400,254,136,mist);line(x+127,1448,mon(n-1),24,gold,228,'center');line(x+127,1501,money(due(n)/100),25,ink,228,'center')})
 add();download(doc.output('blob'),d.no+'.pdf')}
 
 const ready=check
-function advance(){if(!room||stage>=cap||d.issued)return;if(!ready(stage)){alert(errors(stage));return}
-if(stage===13&&!d.issued){if(!confirm(T('Issue your workshop certificate and lock this plan?','签发活动证书并锁定此计划？')))return;d.version='1.2.1';d.issued=true;d.no='SV-27-'+d.id.toUpperCase();report();if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search)}
+function advance(){if(!room||stage>=cap||d.issued)return;if(!ready(stage)){navigation();showFirst();return}
+if(stage===13&&!d.issued){if(!confirm(T('Issue your workshop certificate and lock this plan?','签发活动证书并锁定此计划？')))return;d.version='1.2.2';d.issued=true;d.no='SV-27-'+d.id.toUpperCase();report();if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search)}
 go(stage+1)}
 function calc(){let x=+d.visits*d.ratio/100*d.size*12;$('calc').innerHTML=grid(box(T('Expected annual production','预计全年业绩'),'<b class=num>'+rm(x)+'</b>')+box(T('Gap to target','距离目标'),'<b class=num>'+rm(Math.max(0,d.target-x))+'</b>'));for(let k of ['visits','ratio'])$(k).textContent=d[k]+(k==='ratio'?'%':'')}
 function monthly(){$('prem').textContent=rm(d.target/12)+'  ·  '+(d.quota||'—')+' '+(d.metric||'')}
@@ -163,7 +282,7 @@ let name=esc(d.name),a=T('Your monthly premium','你的每月保费')
 switch(stage){
 case 0:return hero('01 / 01 / 2027   •   STABLE VISION',T('A year in your hands.','未来一年，由你掌握。'),T('Insurance business strategy · A personal workshop','保险业务策略 · 个人工作坊'))+sect(T('Check in','签到'),grid(field('name',T('First name or alias','名字或昵称'),'text','',28)+field('target',T('2027 production target (RM)','2027 年业绩目标（RM）'),'number'))+'<p class=muted>'+T('Use your own device. Personal details stay here. Encrypted room updates include device ID, progress and risk categories via a public relay. Leave out client details.','请用个人设备。个人资料保存在本机。随机编号、进度及风险类别通过公共中继加密传输。请勿填写客户资料。')+'</p>')
 case 1:return hero('31 DEC 2027  /  23:59',T('Happy 2028, ','新年快乐，')+name+'!',T('Imagine the year has ended. You worked hard, but you missed your ','假设一年已过。尽管很努力，你还是未能达到 ')+rm(d.target)+T(' target. What happened?',' 的目标。发生了什么？'))+sect(T('A message from Claims','理赔部来信'),T('Your fictional Business Success policy is on file. Please submit your claim.','我们查到了你的模拟事业成功保单。请提交理赔申请。'))
-case 2:return sect(T('What cost you the year?','什么让你错过目标？'),'<p>'+T('Tap three causes in order of impact. Tap again to remove.','依影响程度点选三项。再次点击可取消。')+'</p>'+grid(risk.map((x,i)=>btn((d.r.includes(i)?(d.r.indexOf(i)+1)+' · ':'')+L(x),'rank('+i+')',d.r.includes(i)?'on':'')).join(''))+(d.r.includes(7)?field('other',T('Describe your reason','说明原因')):''))
+case 2:return sect(T('What cost you the year?','什么让你错过目标？'),'<p>'+T('Tap three causes in order of impact. Tap again to remove.','依影响程度点选三项。再次点击可取消。')+'</p>'+'<div data-choice=risks>'+grid(risk.map((x,i)=>btn((d.r.includes(i)?(d.r.indexOf(i)+1)+' · ':'')+L(x),'rank('+i+')',d.r.includes(i)?'on':'')).join(''))+'</div>'+(d.r.includes(7)?field('other',T('Describe your reason','说明原因')):''))
 case 3:return sect(T('Claim investigation','理赔调查'),tag('01 / '+riskName(d.r[0]))+T('Has this happened before?','以前发生过吗？')+pick('repeat',['First time|首次','In 2026|2026年','Several years|连续几年'])+'<hr>'+T('Did you take preventive action?','你有采取预防措施吗？')+pick('act',['Yes|有','Partly|部分','No|没有'])+select('signalChoice','First warning sign?|最早警讯？',signals))
 case 4:{let fail=d.repeat!=='0'&&d.act!=='0';return sect(T('Claims department','理赔部'),tag(T('Workshop simulation only','仅限模拟活动'))+'<div class="stamp">'+(fail?T('CLAIM DECLINED','模拟拒赔'):T('FURTHER REVIEW','进一步审核'))+'</div><p>'+riskName(d.r[0])+' · '+L(signals[d.signalChoice]||'—')+'</p>'+(fail?T('The warning signs had appeared before. What would have changed the outcome?','警讯曾经出现。什么行动能改变结果？'):T('What part was outside your control? What could you still change?','什么是你无法控制的？你还能改变什么？')))}
 case 5:return hero('01 JAN 2027  /  00:01',T('You have the year back.','这一年，重新来过。'),T('That claim hasn’t happened. You just completed a pre-mortem.','刚才的理赔还没发生。你刚完成了一次事前检讨。'))+sect(T('Your second chance','第二次机会'),box(T('First warning','最早的警讯'),L(signals[d.signalChoice]||'—'))+hint('Which response would you try first?|你会先尝试哪个行动？')+pick('control',actions[d.r[0]]))
@@ -175,12 +294,12 @@ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);down=true;p.beginPath();p.m
 c.onpointermove=e=>{if(down){p.lineTo(...xy(e));p.stroke();down=2}}
 c.onpointerup=c.onpointercancel=()=>{if(down===2)d.sig=c.toDataURL();down=false;save();report()}}
 const mon=i=>lang?(i+1)+'月':('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').split(' ')[i]
-function certificate(){if(d.version==="1.2.1")return policy();let r=d.reviews[month],all=Object.values(d.reviews),n=all.length,cnt=all.filter(x=>x.count>=+d.quota).length
-return '<section class=paper>'+tag('STABLE VISION   /   '+d.no)+'<h1>'+T('Success Assurance','事业成功保单')+' 2027</h1><h2>'+esc(d.name)+'</h2>'+tag('01 JAN 2027 — 31 DEC 2027')+grid(box(T('Annual production target','全年业绩目标'),'<b class=num>'+rm(d.target)+'</b>')+box(T('Premium mode','缴费方式'),'<b class=num>'+T('Monthly','每月')+'</b>'))+summaryPlan()+'<img width="180" alt="Signature" src="'+d.sig+'"><p class=muted>'+T('Workshop certificate only. No insurance coverage or guaranteed outcome.','仅供活动使用，无实际保障或回报承诺。')+'</p>'+btn(T('Download policy PDF','下载保单 PDF'),'pdf()','cta')+'</section>'+sect(T('Monthly review','月度检视'),'<p>'+T('Have you paid this month’s premium? Save a fresh backup after each review.','这个月的保费交了吗？每次检视后，请重新备份。')+'</p>'+grid(box(T('Recorded production','已记录业绩'),rm(sum(all.map(x=>x.prod)))+' / '+rm(d.target))+box(T('Premiums met • reviews recorded','已达标 • 已检视'),cnt+'/12 · '+n+'/12'))+'<div class=row>'+Array.from({length:12},(_,i)=>btn(mon(i)+(d.reviews[i]?d.reviews[i].count>=+d.quota?' ✓':' !':''),'month='+i+';render();$("review").scrollIntoView()',i===month?'on':'')).join('')+'</div><article id=review><h2>'+mon(month)+' 2027</h2>'+T('Monthly benchmark','每月基准')+' '+rm(d.target/12)+' · '+esc(d.quota)+' × '+esc(d.metric)+'<form onsubmit="review(event)"><label>'+T('Completed actions','完成次数')+'<input id=count type=number min=0 max=999999999 required value="'+(r?.count??'')+'"></label><label>'+T('Production this month (RM)','本月业绩（RM）')+'<input id=prod type=number min=0 max=999999999 step=.01 required value="'+(r?.prod??'')+'"></label><label>'+T('Next month’s adjustment','下月调整')+'<input id=note maxlength=120 required value="'+esc(r?.note)+'"></label><button class=cta>'+T('Save monthly assessment','保存月度评估')+'</button></form></article>'+(r?box((r.count>=+d.quota?T('Premium met','保费达标'):T('Premium shortfall','保费未达标'))+' · '+pct(r.count,d.quota),T('Production','业绩')+' '+pct(r.prod,d.target/12)+' · '+(r.count<+d.quota?esc(d.fix)+' · ':'')+esc(r.note)):'')+'<p>'+T('✓ Commitment met   ! Review needed   · Blank months are unassessed.','✓ 达标   ! 需调整   · 空白月份尚未评估。')+'</p>'+btn(T('Save private backup','保存个人备份'),'backup()'))}
+function certificate(){if(["1.2.1","1.2.2"].includes(d.version))return policy();let r=d.reviews[month],all=Object.values(d.reviews),n=all.length,cnt=all.filter(x=>x.count>=+d.quota).length
+return '<section class=paper>'+tag('STABLE VISION   /   '+d.no)+'<h1>'+T('Success Assurance','事业成功保单')+' 2027</h1><h2>'+esc(d.name)+'</h2>'+tag('01 JAN 2027 — 31 DEC 2027')+grid(box(T('Annual production target','全年业绩目标'),'<b class=num>'+rm(d.target)+'</b>')+box(T('Premium mode','缴费方式'),'<b class=num>'+T('Monthly','每月')+'</b>'))+summaryPlan()+'<img width="180" alt="Signature" src="'+d.sig+'"><p class=muted>'+T('Workshop certificate only. No insurance coverage or guaranteed outcome.','仅供活动使用，无实际保障或回报承诺。')+'</p>'+btn(T('Download policy PDF','下载保单 PDF'),'pdf()','cta')+'</section>'+sect(T('Monthly review','月度检视'),'<p>'+T('Have you paid this month’s premium? Save a fresh backup after each review.','这个月的保费交了吗？每次检视后，请重新备份。')+'</p>'+grid(box(T('Recorded production','已记录业绩'),rm(sum(all.map(x=>x.prod)))+' / '+rm(d.target))+box(T('Premiums met • reviews recorded','已达标 • 已检视'),cnt+'/12 · '+n+'/12'))+'<div class=row>'+Array.from({length:12},(_,i)=>btn(mon(i)+(d.reviews[i]?d.reviews[i].count>=+d.quota?' ✓':' !':''),'month='+i+';render();$("review").scrollIntoView()',i===month?'on':'')).join('')+'</div><article id=review><h2>'+mon(month)+' 2027</h2>'+T('Monthly benchmark','每月基准')+' '+rm(d.target/12)+' · '+esc(d.quota)+' × '+esc(d.metric)+'<form onsubmit="review(event)"><label>'+T('Completed actions','完成次数')+'<input id=count type=number min=0 max=999999999 required value="'+(r?.count??'')+'"></label><label>'+T('Production this month (RM)','本月业绩（RM）')+'<input id=prod oninput="reviewFeedback()" aria-describedby=reviewTip type=number min=0 max=999999999 step=.01 required value="'+(r?.prod??'')+'"></label><span id=reviewTip></span><label>'+T('Next month’s adjustment','下月调整')+'<input id=note maxlength=120 required value="'+esc(r?.note)+'"></label><button class=cta>'+T('Save monthly assessment','保存月度评估')+'</button></form></article>'+(r?box((r.count>=+d.quota?T('Premium met','保费达标'):T('Premium shortfall','保费未达标'))+' · '+pct(r.count,d.quota),T('Production','业绩')+' '+pct(r.prod,d.target/12)+' · '+(r.count<+d.quota?esc(d.fix)+' · ':'')+esc(r.note)):'')+'<p>'+T('✓ Commitment met   ! Review needed   · Blank months are unassessed.','✓ 达标   ! 需调整   · 空白月份尚未评估。')+'</p>'+btn(T('Save private backup','保存个人备份'),'backup()'))}
 function review(e){e.preventDefault();if(!$('note').value.trim())return;d.reviews[month]={count:+$('count').value,prod:+$('prod').value,note:$('note').value};save();render();$('review').scrollIntoView()}
 function download(blob,file){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),90000)}
 function backup(){download(new Blob([JSON.stringify(d)],{type:'application/json'}),'Private-'+d.id+'.json')}
-async function restore(f){if(!f)return;try{let x=JSON.parse(await f.text());if(x.version==='1.2.1'&&(x.wSig&&!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(x.wSig)||!Array.isArray(x.r)||x.r.length!==3||!x.reviews))throw Error();if(!x.issued||typeof x.id!=='string'||!/^[a-f0-9]{12}$/.test(x.id)||!/^SV-27-[0-9A-F]{12}$/.test(x.no)||!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(x.sig)||!Array.isArray(x.r)||!x.r.every(i=>Number.isInteger(i)&&risk[i])||!Object.values(x.reviews).every(r=>Number.isFinite(r.count)&&Number.isFinite(r.prod)))throw Error();if(confirm(T('Replace this device’s plan with the backup?','使用备份替换本机计划？'))){d=x;room='';cap=14;go(14)}}catch{alert(T('Invalid backup','备份无效'))}}
+async function restore(f){if(!f)return;try{let x=JSON.parse(await f.text());if(['1.2.1','1.2.2'].includes(x.version)&&(x.wSig&&!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(x.wSig)||!Array.isArray(x.r)||x.r.length!==3||!x.reviews))throw Error();if(x.version==='1.2.2'&&(!/^[0-5]$/.test(x.focus)||typeof x.focus!=='string'||!sources.every((_,i)=>['s','t'].every(k=>!x[k+i]||Number.isInteger(+x[k+i])&&+x[k+i]>=0))))throw Error();if(!x.issued||typeof x.id!=='string'||!/^[a-f0-9]{12}$/.test(x.id)||!/^SV-27-[0-9A-F]{12}$/.test(x.no)||!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(x.sig)||!Array.isArray(x.r)||!x.r.every(i=>Number.isInteger(i)&&risk[i])||!Object.values(x.reviews).every(r=>Number.isFinite(r.count)&&Number.isFinite(r.prod)))throw Error();if(confirm(T('Replace this device’s plan with the backup?','使用备份替换本机计划？'))){d=x;room='';cap=14;go(14)}}catch{alert(T('Invalid backup','备份无效'))}}
 function pdf(){
 let c=document.createElement('canvas');c.width=1240;c.height=1754;let p=c.getContext('2d'),doc=new jspdf.jsPDF(),ink='#0c3042',gold='#896125'
 function line(s,y,size=30,color=ink,face='sans-serif'){p.fillStyle=color;p.font=size+'px '+face;p.textAlign='center';p.fillText(s,620,y,1050)}
@@ -190,7 +309,7 @@ function wrap(s,y){p.font='22px sans-serif';let a='';for(let w of [...s]){if(p.m
 paper();line(T('Success Assurance 2027','事业成功保单 2027'),262,78,ink,'Georgia');line('01 JAN 2027     —     31 DEC 2027',330,28,gold);line(d.name,437,58,ink,'Georgia');line(T('Annual target    ','全年目标    ')+rm(d.target),520,40);line(T('Premium mode    /    MONTHLY','缴费方式    /    每月'),620,32,gold);line(d.quota+' × '+d.metric,680,36)
 d.r.forEach((x,i)=>{line((i+1)+'   /   '+(x===7?d.other:L(risk[x])),795+i*170,26,gold);wrap(d['plan'+i],840+i*170)})
 let im=new Image;im.onload=()=>{p.drawImage(im,380,1330,480,110);line(T('Policyholder signature','持有人签名'),1480,24,gold);line(T('Workshop simulation only. No insurance coverage or guaranteed result.','仅供模拟活动，无实际保障或回报承诺。'),1590,24);add();doc.addPage();paper();line(T('My business plan','我的事业计划'),215,54,ink,'Georgia');['market','channel','trial','lever','who','need','how','stop','slot','fix','first'].forEach((k,i)=>{line(L(['Existing market|现有市场','New channel|新渠道','First experiment|首次实验','Growth lever|增长因素','Who I help|服务对象','Client need|需求','My approach|方法','Simplify|简化','Protected time|预留时段','If I fall behind|落后时的行动','First 72 hours|未来72小时'][i]),285+i*120,24,gold);wrap(d[k],320+i*120)});add();download(doc.output('blob'),d.no+'.pdf')};im.src=d.sig}
-const notes=['4 min • Share the QR. Ask for aliases and a private target. Keep this tab awake.|4分钟 • 展示二维码，输入昵称及目标。保持页面开启。','3 min • Wish everyone a happy 2028. Pause before mentioning the shortfall.|3分钟 • 祝大家2028年快乐。稍停再宣布未达标。','5 min • Rank three reasons. Reveal group patterns only when enough people have answered.|5分钟 • 选三个原因，人数足够才公布统计。','4 min • Ask when the first warning appeared. Invite a volunteer.|4分钟 • 何时发现警讯？邀请自愿分享。','3 min • If it happens every year, is it a surprise? This is a fictional decision.|3分钟 • 每年发生还算意外吗？说明这是模拟。','3 min • Give them the year back. Identify one controllable response.|3分钟 • 重回年初，找出可控行动。',"5 min • Use one production measure. No client details.|5分钟 • 统一业绩指标，勿填客户资料。", "3 min • Ask what has changed to justify the target.|3分钟 • 有什么改变支持新目标？", "4 min • Allocate recent clients. Where would the next five come from?|4分钟 • 假如最大客源中断怎么办？", "4 min • Follow the same appointments. Discuss the largest loss.|4分钟 • 追踪同一批会面，讨论最大流失。", "4 min • Reconstruct last week. Reserve one realistic time block.|4分钟 • 检视上周，预留实际可用时段。", "6 min • Try the four scenarios. Ask what supports higher assumptions.|6分钟 • 尝试四个方案，说明依据。", "5 min • Close any shortfall. Select three measurable actions.|5分钟 • 补足差额，选择三项行动。", "4 min • Would you hire yourself? Witness optional. Release the final screen after signing.|4分钟 • 会聘请自己吗？见证人可选，签名后开放最后一页。", "3 min • Save PDF and backup. Review cumulative production at month-end.|3分钟 • 保存证书及备份，月底检视累计业绩。"]
+const notes=['4 min • Share the QR. Ask for aliases and a private target. Keep this tab awake.|4分钟 • 展示二维码，输入昵称及目标。保持页面开启。','3 min • Wish everyone a happy 2028. Pause before mentioning the shortfall.|3分钟 • 祝大家2028年快乐。稍停再宣布未达标。','5 min • Rank three reasons. Reveal group patterns only when enough people have answered.|5分钟 • 选三个原因，人数足够才公布统计。','4 min • Ask when the first warning appeared. Invite a volunteer.|4分钟 • 何时发现警讯？邀请自愿分享。','3 min • If it happens every year, is it a surprise? This is a fictional decision.|3分钟 • 每年发生还算意外吗？说明这是模拟。','3 min • Give them the year back. Identify one controllable response.|3分钟 • 重回年初，找出可控行动。',"5 min • Use one production measure. No client details.|5分钟 • 统一业绩指标，勿填客户资料。", "3 min • Ask what has changed to justify the target.|3分钟 • 有什么改变支持新目标？", "4 min • Reconcile all 2026 clients. Which 2027 channel needs the biggest change?|4分钟 • 核对2026全年客户，哪个渠道需要最大改变？", "4 min • Follow the same appointments. Discuss the largest loss.|4分钟 • 追踪同一批会面，讨论最大流失。", "4 min • Reconstruct last week. Reserve one realistic time block.|4分钟 • 检视上周，预留实际可用时段。", "6 min • Try the four scenarios. Ask what supports higher assumptions.|6分钟 • 尝试四个方案，说明依据。", "5 min • Close any shortfall. Select three measurable actions.|5分钟 • 补足差额，选择三项行动。", "4 min • Would you hire yourself? Witness optional. Release the final screen after signing.|4分钟 • 会聘请自己吗？见证人可选，签名后开放最后一页。", "3 min • Save PDF and backup. Review cumulative production at month-end.|3分钟 • 保存证书及备份，月底检视累计业绩。"]
 function groups(){let rows=[...clients.values()].filter(c=>c.open&&c.last?.risks.length===3);return {n:rows.length,bars:risk.map((_,i)=>rows.filter(c=>c.last.risks.includes(i)).length)}}
 function bars(g){return g&&g.n>=3?box(T('Group response','小组回应')+' · '+g.n,risk.map((x,i)=>L(x)+' · '+pct(g.bars[i],g.n)+'<progress max="'+g.n+'" value="'+g.bars[i]+'"></progress>').join('')):''}
 const enc=new TextEncoder(),sub=crypto.subtle,hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''),raw=h=>Uint8Array.from(h.match(/../g),v=>parseInt(v,16)),digest=async x=>hex(await sub.digest('SHA-256',enc.encode(x))),curve={name:'ECDSA',namedCurve:'P-256'},signAlg={name:'ECDSA',hash:'SHA-256'}
@@ -199,7 +318,7 @@ let auth='',identity,signer,verifier,secret,bus,topic='',lastSeen=0,lastSeq=0,la
 function online(){return !!bus?.connected&&(host||Date.now()-lastSeen<12500)}
 function net(){if(!$('net'))return
 $('net').innerHTML=(!localOK?'<p class=error>Storage unavailable · Keep this tab open</p>':'')+(!room?'':(online()?T('● Live','● 在线'):T('○ Waiting for sync · releases stay locked','○ 等待同步 · 进度已锁定'))+' · '+T('Open through ','已开放至 ')+(cap+1)+'/15')}
-function status(){return {id:d.id,n:stage,ok:ready(stage),risks:stage>=2&&d.r.length===3?d.r:[]}}
+function status(){let a=audit(stage);return {id:d.id,n:stage,ok:a.ok,percent:a.percent,code:a.code,risks:stage>=2&&d.r.length===3?d.r:[]}}
 async function send(kind,v){
  if(!bus?.connected||!secret)return
  try{let iv=crypto.getRandomValues(new Uint8Array(12)),text=JSON.stringify(v),sig=host?hex(await sub.sign(signAlg,signer,enc.encode(text))):''
@@ -209,13 +328,13 @@ async function send(kind,v){
 function report(){if(!host&&room&&bus?.connected){clearTimeout(window.st);window.st=setTimeout(()=>send('r',status()),150)}}
 function currentConsole(){
  if(!host||!unlocked)return false
- let active=JSON.parse(localStorage.getItem(build+'host121')||'null')
+ let active=JSON.parse(localStorage.getItem(build+'host122')||'null')
  if(active?.owner===hostId&&active.key===identity.key&&active.rev===rev)return true
  unlocked=false;bus?.end(true);sessionStorage.removeItem(build)
  $('screen').innerHTML=sect(T('Console paused','控制台已暂停'),T('Another tab took control or this room was reset. Close this tab.','另一页面已接管或会议已重设。请关闭此页面。'))
  $('foot').innerHTML='';return false
 }
-window.addEventListener('storage',e=>{if(host&&unlocked&&e.key===build+'host121')currentConsole()})
+window.addEventListener('storage',e=>{if(host&&unlocked&&e.key===build+'host122')currentConsole()})
 function broadcast(){if(!currentConsole())return;let g=groups();send('s',{n:cap,t:Math.max(Date.now(),seq+1),rev,g:shared&&g.n>=3?g:null});seq=Math.max(Date.now(),seq+1)}
 function receiveStage(n){
  let changed=cap!==n;cap=n
@@ -231,7 +350,7 @@ async function message(t,b){
  let [text,sig]=JSON.parse(new TextDecoder().decode(plain)),v=JSON.parse(text)
  if(!Number.isInteger(v.n)||v.n<0||v.n>14)return
  if(host){
- if(t!==topic+'r'||!/^[a-f0-9]{12}$/.test(v.id)||!Array.isArray(v.risks)||v.risks.length>3)return
+ if(typeof v.id!=='string'||typeof v.ok!=='boolean'||v.n>14||t!==topic+'r'||!/^[a-f0-9]{12}$/.test(v.id)||!Array.isArray(v.risks)||v.risks.length>3)return
  clients.set(v.id,{open:true,last:v,time:Date.now()});monitor()
  }else{
  if(t!==topic+'s'||!await sub.verify(signAlg,verifier,raw(sig),enc.encode(text))||v.t<=lastSeq)return
@@ -257,11 +376,11 @@ function monitor(){
  let rows=[...clients.values()],g=groups()
  if(!$('presence'))return
  $('presence').textContent=(online()?T('Relay connected','中继已连接'):T('Connecting · use chapter codes if needed','连接中 · 必要时使用章节码'))+'  /  '+T('Present ','在线 ')+rows.length+'  /  '+T('Ready ','已完成 ')+rows.filter(c=>c.last.n===cap&&c.last.ok).length
- $('roster').textContent=rows.map(c=>c.last.id.slice(-4)+' · '+(c.last.n+1)+(c.last.ok?' ✓':'')).join('　')
+ $('roster').innerHTML=rows.sort((a,b)=>a.last.id.localeCompare(b.last.id)).map(rosterLine).join('')
  $('counts').innerHTML=bars(g)
 }
 function slide(n){if(!currentConsole()||n<0||n>14||n===cap)return;
- if(n>cap&&[...clients.values()].some(c=>c.last.n<cap||!c.last.ok)&&!confirm(T('Some participants are still working. Open the next screen anyway? They can catch up.','部分参加者未完成，仍要开放下一步吗？')))return;if(!currentConsole())return;cap=n;shared=false;rev=Math.max(rev+1,Date.now());identity.rev=rev;identity.cap=n;localStorage.setItem(build+'host121',JSON.stringify(identity));dashboard();broadcast();scrollTo(0,0)}
+ if(n>cap&&[...clients.values()].some(c=>c.last.n<cap||!c.last.ok)&&!confirm(T('Some participants are still working. Open the next screen anyway? They can catch up.','部分参加者未完成，仍要开放下一步吗？')))return;if(!currentConsole())return;cap=n;shared=false;rev=Math.max(rev+1,Date.now());identity.rev=rev;identity.cap=n;localStorage.setItem(build+'host122',JSON.stringify(identity));dashboard();broadcast();scrollTo(0,0)}
 async function code(n){return String(parseInt((await digest(build+':'+auth+':'+n)).slice(0,10),16)%100000000).padStart(8,'0')}
 async function release(){
  let expected=cap;
@@ -272,18 +391,18 @@ async function release(){
 }
 function dashboard(){
  if(!unlocked){$('screen').innerHTML=sect(T('Presenter access','主持人登录'),'<form onsubmit="event.preventDefault();login()"><input id=pin type=password autocomplete=off placeholder="Presenter key"><button class=cta>'+T('Unlock','解锁')+'</button></form>');return}
- $('screen').innerHTML='<div class=dark>'+tag('STABLE VISION  /  v1.2.1  /  '+(cap+1)+' of 15')+'<h2>'+L(chapters[cap])+'</h2><p>'+L(notes[cap])+'</p><p id=presence></p><div class=row>'+(cap?btn(T('Previous','上一步'),'slide('+(cap-1)+')'):'')+(cap<14?btn(T('Open next','开放下一步')+' → '+L(chapters[cap+1]),'slide('+(cap+1)+')'):'')+'</div></div>'+sect(T('Invite participants','邀请参与者'),'<div class=row><div id=qr style="width:396px"></div><div style="flex:1;min-width:180px"><p>'+T('Scan once in Safari. Keep this tab open.','使用 Safari 扫码，保持此页面开启。')+'</p><input id=url readonly onclick="this.select()" value="'+esc(invite)+'">'+btn(T('Copy invitation','复制邀请'),"navigator.clipboard.writeText(invite).catch(()=>$('url').select())")+'</div></div>')+'<article><details><summary>'+T('Backup code for this screen','当前屏幕备用码')+'</summary><b class=num id=code></b>'+T('Open next first. Read only the current code aloud.','先开放下一步，仅念出当前章节码。')+'</details></article><p id=roster></p><div id=counts></div>'+btn(shared?T('Hide group results','隐藏统计'):T('Share results (3+ responses)','分享统计（至少3人）'),'shared=!shared;dashboard();broadcast()')+' '+btn(T('Export counts','导出统计'),"download(new Blob([JSON.stringify(groups())]),'group.json')")+'<details><summary>'+T('Running order','会议流程')+'</summary>'+notes.map((x,i)=>'<p>'+(i+1)+' · '+L(x)+'</p>').join('')+'</details>'
+ $('screen').innerHTML='<div class=dark>'+tag('STABLE VISION  /  v1.2.2  /  '+(cap+1)+' of 15')+'<h2>'+L(chapters[cap])+'</h2><p>'+L(notes[cap])+'</p><p id=presence></p><div class=row>'+(cap?btn(T('Previous','上一步'),'slide('+(cap-1)+')'):'')+(cap<14?btn(T('Open next','开放下一步')+' → '+L(chapters[cap+1]),'slide('+(cap+1)+')'):'')+'</div></div><div id=roster></div>'+sect(T('Invite participants','邀请参与者'),'<div class=row><div id=qr style="width:396px"></div><div style="flex:1;min-width:180px"><p>'+T('Scan once in Safari. Keep this tab open.','使用 Safari 扫码，保持此页面开启。')+'</p><input id=url readonly onclick="this.select()" value="'+esc(invite)+'">'+btn(T('Copy invitation','复制邀请'),"navigator.clipboard.writeText(invite).catch(()=>$('url').select())")+'</div></div>')+'<article><details><summary>'+T('Backup code for this screen','当前屏幕备用码')+'</summary><b class=num id=code></b>'+T('Open next first. Read only the current code aloud.','先开放下一步，仅念出当前章节码。')+'</details></article><div id=counts></div>'+btn(shared?T('Hide group results','隐藏统计'):T('Share results (3+ responses)','分享统计（至少3人）'),'shared=!shared;dashboard();broadcast()')+' '+btn(T('Export counts','导出统计'),"download(new Blob([JSON.stringify(groups())]),'group.json')")+'<details><summary>'+T('Running order','会议流程')+'</summary>'+notes.map((x,i)=>'<p>'+(i+1)+' · '+L(x)+'</p>').join('')+'</details>'
  new QRCode($('qr'),{text:invite,width:360,height:360,correctLevel:QRCode.CorrectLevel.L})
  let n=cap;code(n).then(x=>{if(n===cap&&$('code'))$('code').textContent=n?x:'Check-in'})
- $('foot').innerHTML=btn(T('New room','新会议'),"if(currentConsole()&&confirm('Start over at check-in? Everyone must scan the new QR. Save any issued policy first.')&&currentConsole()){localStorage.removeItem(build+'host121');location.reload()}")+' '+btn(T('Lock console','锁定控制台'),"sessionStorage.removeItem(build);location.reload()")
+ $('foot').innerHTML=btn(T('New room','新会议'),"if(currentConsole()&&confirm('Start over at check-in? Everyone must scan the new QR. Save any issued policy first.')&&currentConsole()){localStorage.removeItem(build+'host122');location.reload()}")+' '+btn(T('Lock console','锁定控制台'),"sessionStorage.removeItem(build);location.reload()")
  monitor()
 }
 async function login(auto=false){
  auth=auto?sessionStorage.getItem(build):$('pin').value.trim()
  if(!auth||await digest(auth)!==hostHash){if(!auto)alert(T('Incorrect presenter key','主持人密钥错误'));return}
- sessionStorage.setItem(build,auth);identity=JSON.parse(localStorage.getItem(build+'host121')||'null')
- if(!identity){let kp=await sub.generateKey(curve,true,['sign','verify']);identity={pk:await sub.exportKey('jwk',kp.privateKey),pub:hex(await sub.exportKey('raw',kp.publicKey)),key:hex(crypto.getRandomValues(new Uint8Array(16))),cap:0,rev:Date.now()};localStorage.setItem(build+'host121',JSON.stringify(identity))}
- identity.owner=hostId;localStorage.setItem(build+'host121',JSON.stringify(identity));signer=await sub.importKey('jwk',identity.pk,curve,false,['sign']);cap=identity.cap;rev=identity.rev;room=identity.key+identity.pub;invite=location.origin+location.pathname+'?v=1.2.1#join-'+room
+ sessionStorage.setItem(build,auth);identity=JSON.parse(localStorage.getItem(build+'host122')||'null')
+ if(!identity){let kp=await sub.generateKey(curve,true,['sign','verify']);identity={pk:await sub.exportKey('jwk',kp.privateKey),pub:hex(await sub.exportKey('raw',kp.publicKey)),key:hex(crypto.getRandomValues(new Uint8Array(16))),cap:0,rev:Date.now()};localStorage.setItem(build+'host122',JSON.stringify(identity))}
+ identity.owner=hostId;localStorage.setItem(build+'host122',JSON.stringify(identity));signer=await sub.importKey('jwk',identity.pk,curve,false,['sign']);cap=identity.cap;rev=identity.rev;room=identity.key+identity.pub;invite=location.origin+location.pathname+'?v=1.2.2#join-'+room
  unlocked=true;dashboard();await wire()
 }
 async function wire(){
@@ -292,21 +411,20 @@ async function wire(){
  if(!host)verifier=await sub.importKey('raw',raw(room.slice(32)),curve,false,['verify'])
  connect()
 }
-function navigation(){let locked=stage>=cap
- $('nav').innerHTML=stage===14?'':'<div class=row>'+(stage?btn(T('Back','返回'),'go('+(stage-1)+')'):'<span></span>')+(locked?'<span>'+T('Waiting for presenter','等待主持人')+'</span>':btn(stage===13?T('Issue policy','签发保单'):T('Continue','继续')+' →','advance()','cta'))+'</div>'+(locked&&cap<14?'<p>'+btn(T('Enter chapter code','输入章节码'),'release()')+'</p>':'')}
 function render(){
  document.documentElement.lang=lang?'zh-Hans':'en';$('lang').textContent=lang?'English':'中文'
  if(host){dashboard();return}
  net()
  if(!room&&!d.issued){$('screen').innerHTML=hero('STABLE VISION / 2027',T('Ready to join?','准备好了吗？'),T('Scan the presenter’s QR code or open your invitation in Safari.','请扫描主持人的二维码，或使用 Safari 打开邀请链接。'));$('foot').innerHTML='<label>'+T('Restore issued policy','恢复已签发保单')+'<input type=file accept=".json" onchange="restore(this.files[0])"></label>';return}
  $('screen').innerHTML='<div class=stage>'+tag((stage+1)+' / 15   ·   '+L(chapters[stage]))+'<progress max=15 value="'+(stage+1)+'"></progress>'+page()+'</div>';navigation();info();if(stage===13){bindPad('sig');bindPad('wSig')}
- $('foot').innerHTML='v1.2.1 · '+T('Device ','设备 ')+d.id.slice(-4)+' · '+T('Workshop simulation','模拟活动')
+ $('foot').innerHTML='v1.2.2 · '+T('Device ','设备 ')+d.id.slice(-4)+' · '+T('Workshop simulation','模拟活动')
 }
 async function start(){
  if(!sub){$('screen').textContent='Open the HTTPS GitHub Pages link in Safari.';return}
  if(host){render();await login(true);return}
- if(room&&room!==d.session){if(d.session&&!d.issued){try{localStorage.setItem(key+'-previous-draft',JSON.stringify(d))}catch{}}if(d.issued&&!confirm(T('Replace your saved plan? Download a backup first.','替换原计划？请先备份。'))){location.replace(location.href.split('#')[0]);location.reload();return}d={session:room,flow121:true};stage=0;init()}
+ if(room&&room!==d.session){if(d.session&&!d.issued){try{localStorage.setItem(key+'-previous-draft',JSON.stringify(d))}catch{}}if(d.issued&&!confirm(T('Replace your saved plan? Download a backup first.','替换原计划？请先备份。'))){location.replace(location.href.split('#')[0]);location.reload();return}d={session:room,flow121:true,flow122:true};stage=0;init()}
  if(!d.issued&&d.session&&!d.flow121){try{localStorage.setItem(key+'-previous-draft',JSON.stringify(d))}catch{};d={};stage=0;room='';init()}
+ if(!d.issued&&d.session&&d.flow121&&!d.flow122){d.flow122=true;if(stage>8){stage=8;d.page=8;clearMarks()}save()}
  if(!room&&d.session&&!d.issued&&/^[a-f0-9]{162}$/.test(d.session))room=d.session
  cap=d.issued?14:Math.min(14,d.limit||0);stage=d.issued?14:Math.min(stage,cap)
  render();if(room&&!d.issued)await wire()

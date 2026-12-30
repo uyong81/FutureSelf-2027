@@ -1,10 +1,14 @@
-# FutureSelf Live 1.2.1 • iPad workshop
+# FutureSelf Live 1.2.2 • iPad workshop
 
 Upload the contents of this ZIP to the root of a GitHub Pages repository. Keep your private presenter text file off GitHub. A fresh repository avoids old workshop links or cached files. Use HTTPS and Safari with normal site storage. If upgrading, replace all files together, close old tabs and check that the base page asks for an invitation. Existing V1.0 plans are kept separate. Save old backups first.
 
-## Changes in 1.2.1
+## Changes in 1.2.2
 
-Start a fresh session with index.html?v=1.2.1#host and share its new QR. The presenter key and fallback codes are unchanged. Refresh all old tabs before starting. Existing issued v1.1 policies retain their original terms on the same browser. Back them up before joining a new room. Incomplete v1.1 exercises start over in this version.
+Start with index.html?v=1.2.2#host in one presenter tab. Have everyone use the new invitation. The key and chapter codes are unchanged. Back up existing policies before joining a new session. Issued policies retain their original terms. An unfinished 1.2.1 plan reopened through its previous link needs a new annual allocation before it can be issued.
+
+Screen 9 uses all new clients entered on screen 7. Choose actual or estimated attribution. Count each client once, even if they bought several policies. Unused source cells count as zero. Set annual 2027 targets per channel and record one priority action. Percentages show each channel’s share within its own year. When 2026 was zero, the app shows new counts without a growth percentage.
+
+The presenter sees the last four characters of each device ID, percentage of checks passed on that screen and a short status. Only complete submissions on the current screen count as Ready. Read-only screens need no input. An issued certificate completes screen 15. Later monthly entries are optional during the meeting and validated on the participant’s device.
 
 - Enter a common RM production measure, business history, prospect sources, the most recent funnel of up to 20 opportunities and a weekly time audit.
 - Compare four scenarios. A shortfall requires revising the assumptions or target. An increase above 25% or a missing baseline prompts a discussion about evidence. This is a workshop rule.
@@ -26,6 +30,6 @@ If the participant is waiting, check the screen number and finish outstanding fi
 
 ## Data and limitations
 
-GitHub Pages serves static assets. Live signalling runs over EMQX's public test broker using secure WebSockets on port 8084. No accounts required. The network must allow the connection. It is a best-effort service. The broker sees network and traffic metadata. Messages are encrypted for the invitation group. Presenter releases are digitally signed. Attendees with the invitation share the room key, so treat risk choices, random IDs and progress as group information. Use aliases. Never enter client details. There is no manual self-paced switch. This is a workshop UI lock, not secure protection of the underlying public source.
+GitHub Pages serves static assets. Live signalling runs over EMQX's public test broker using secure WebSockets on port 8084. No accounts required. The network must allow the connection. It is a best-effort service. The broker sees network and traffic metadata. Messages are encrypted for the invitation group. Presenter releases are digitally signed. Attendees with the invitation share the room key, so treat risk choices, random IDs, progress and validation categories as group information. Use aliases. Never enter client details. There is no manual self-paced switch. This is a workshop UI lock, not secure protection of the underlying public source.
 
 Names, production targets, free text, signature and monthly history stay in that device browser. Use initials. Save PDF and private JSON backups to Files. Revisit the same site in the same browser for Jan–Dec reviews. Restore an issued JSON from the base page on a new device. No server-side records. Keep the original invitation until the session ends.
