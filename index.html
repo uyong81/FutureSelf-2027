@@ -2,18 +2,18 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f1e8;color:#102e3c;font:17px/1.5 system-ui,sans-serif}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:14px 5%;background:#0a2635;color:#fff}header strong{font:26px Georgia}header i{color:#e2b978}main,footer{max-width:1020px;padding:20px;margin:auto}footer{font-size:14px;color:#526469}button,input,select,textarea{font:inherit;border-radius:10px;border:1px solid #b3c3bf;background:white;color:inherit;padding:12px;min-height:46px;max-width:100%}button{cursor:pointer;font-weight:600;color:#15384a}button:disabled{opacity:.45;cursor:default}button.on,.cta{background:#10605a;border-color:#10605a;color:white}button:active{transform:translateY(1px)}header button,.dark button{background:#f1cc8d;color:#092d38;border:none}input,select,textarea{display:block;width:100%;margin:6px 0 14px}input[type=range]{padding:0;accent-color:#0e695f;margin:0}label{display:block;font-weight:500;margin:8px 0}h1,h2,h3,p{margin:0 0 16px}h1,h2{font:normal clamp(32px,5vw,56px)/1.12 Georgia,serif;letter-spacing:-.025em}h2{font-size:30px}h3{font-size:20px}small,.tag{font-size:13px;letter-spacing:.07em;font-weight:650;text-transform:uppercase}.tag{color:#926226;margin-bottom:12px}.dark .tag{color:#edc887}.dark,section,article{padding:clamp(18px,3vw,36px);background:#fffef9;border-radius:20px;margin:14px 0;overflow-wrap:anywhere}article{background:#e6eee8;padding:16px}.dark{background:linear-gradient(110deg,#092435,#164d54);color:#fff9ec;position:relative;overflow:hidden;isolation:isolate}.hero{padding:6% 5%;min-height:310px}.hero:after{content:"";position:absolute;top:10%;right:-12%;width:47%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 10px,#eaca8655 11px 12px);z-index:-1}.hero h1,.hero p{max-width:70%}.hero h1{font-size:clamp(38px,6.6vw,78px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:14px}.grid>*{min-width:0}.num{font:32px Georgia;display:block}.muted{color:#50696c;font-size:15px}.stamp{display:inline-block;border:4px double currentColor;padding:12px;color:#9d3d2c;font-weight:800;transform:rotate(-3deg);margin:18px 0}.paper{border:6px double #bca06b;text-align:center;border-radius:0}.paper article{text-align:left}canvas#sig{width:100%;height:136px;touch-action:none;background:white;border:1px dashed #658684;border-radius:10px}progress{accent-color:#10605a;width:100%;height:9px}#manualqr img,#qr img{max-width:100%}#manualqr,#qr{padding:18px;background:white;width:230px;max-width:100%}#stats:empty{display:none}.choice{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;padding:10px 0;border-bottom:1px solid #ddd}.choice span{flex:1;min-width:220px}.choice button{min-width:46px}.error{color:#932e19;font-weight:bold}a{color:inherit}details{margin:14px 0}summary{cursor:pointer}#net{font-size:14px}#net button,footer button{padding:6px 10px;font-size:14px}.stage{animation:enter .45s ease-out}@keyframes enter{from{opacity:0;transform:translateY(12px)}}@media(max-width:600px){main{padding:12px}.hero h1,.hero p{max-width:100%}.hero:after{opacity:.4}.choice span{min-width:100%}.choice button{padding:8px}header strong{font-size:21px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media print{header,footer,button,#nav,#net,details,progress{display:none!important}body{background:white}section{margin:0;padding:16px}}
 </style><body><header><strong><i>✦</i> FutureSelf</strong><small>Stable Vision • 2027</small><button id="lang"></button></header><main><div id="net"></div><div id="screen"></div><div id="stats"></div><div id="nav"></div></main><footer id="foot"></footer>
-<script src="vendor.js"></script>
+<script src="vendor.js"></script><script src="relay.js"></script>
 <script>
-const $=id=>document.getElementById(id),key='sv-futureself-27-v1',esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),rm=v=>'RM '+Math.round(v).toLocaleString('en-MY'),uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>v.toString(16).padStart(2,'0')).join('')
+const $=id=>document.getElementById(id),key='svab64a9d281-live',esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),rm=v=>'RM '+Math.round(v).toLocaleString('en-MY'),uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>v.toString(16).padStart(2,'0')).join('')
 let d={},lang=false,localOK=true
 try{d=JSON.parse(localStorage.getItem(key)||'{}');lang=localStorage.svlang==='zh'}catch{}
 const T=(a,b)=>lang?b:a, L=s=>s.split('|')[+lang]||s.split('|')[0],btn=(s,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+s+'</button>',tag=s=>'<div class="tag">'+s+'</div>',field=(k,l,type='text',def='',limit=90)=>'<label>'+l+'<input type="'+type+'" maxlength="'+limit+'" '+(type==='number'?'min="0" max="999999999" step="any" inputmode="decimal"':'')+' data-k="'+k+'" value="'+esc(d[k]??def)+'"></label>',box=(a,b)=>'<article>'+tag(a)+b+'</article>',grid=s=>'<div class="grid">'+s+'</div>',hero=(a,b,c)=>'<div class="dark hero">'+tag(a)+'<h1>'+b+'</h1><p>'+c+'</p></div>',sect=(a,b)=>'<section><h2>'+a+'</h2>'+b+'</section>',pct=(a,b)=>Math.round(a/b*100)+'%',sum=a=>a.reduce((x,y)=>x+y,0),valid=k=>String(d[k]||'').trim().length>0,amt=k=>+d[k]>0&&+d[k]<=999999999
-let stage=+(d.page||0),month=new Date().getFullYear()===2027?new Date().getMonth():0,host=location.hash==='#host',room=/^#join-[a-f0-9]{12}$/.test(location.hash)?location.hash.slice(6):'',peer,link,clients=new Map(),cap=0,connected=false,shared=false,totals=null,hostId=uid(),timer
+let stage=+(d.page||0),month=new Date().getFullYear()===2027?new Date().getMonth():0,host=location.hash==='#host',room=/^#join-[a-f0-9]{162}$/.test(location.hash)?location.hash.slice(6):'',peer,link,clients=new Map(),cap=0,connected=false,shared=false,totals=null,hostId=uid(),timer
 const risk=['Too few new prospects|新客源不足','Inconsistent follow-up|跟进不稳定','Low conversion|成交率低','Service work crowds out growth|服务工作占用拓展时间','No clear niche|定位不清','Dependence on campaigns|过度依赖促销','External conditions|外在环境','Other|其他'],dims=['Prospecting|开发客户','Sales process|销售流程','Client care|客户管理','Capacity|时间与效率','Discipline|执行力'],qs=['I know where my next ten prospects will come from.|我知道下十个潜在客户从哪里来。','I maintain a regular prospecting routine.|我定期开发新客源。','I measure appointments and outcomes.|我记录会面及结果。','I establish a client’s needs and budget before proposing.|我先了解需求和预算才提出建议。','I schedule client reviews in advance.|我预先安排客户检视。','I have a consistent way of asking for introductions.|我有固定的转介绍流程。','I protect time for business development.|我预留业务拓展时间。','I have a system for recurring admin work.|我有系统处理重复的行政工作。','I check progress against targets monthly.|我每月检视目标进度。','I act when the numbers fall behind.|我在落后时采取行动。']
 const chapters=['Check-in|签到','31 Dec 2027|2027年12月31日','File a claim|提交理赔','Investigate|理赔调查','Decision|理赔决定','Rewind|时光倒流','Underwriting|核保','Assessment|评估','Markets|市场','Growth lab|增长实验','Positioning|定位','Capacity|工作安排','Monthly premium|每月保费','Issue policy|签发保单','Monthly reviews|每月检视']
 function save(){try{localStorage.setItem(key,JSON.stringify(d));localStorage.svlang=lang?'zh':'en'}catch{localOK=false;net()}}
 function init(){d.id??=uid();d.r??=[];d.q??=[];d.reviews??={};save()}
-function go(n){stage=n;d.page=n;save();render();scrollTo(0,0);report()}
+function go(n){if(!d.issued&&(n>cap||!room))return;stage=n;d.page=n;save();render();scrollTo(0,0);report()}
 function set(k,v){d[k]=v;save();if(stage===9)calc();if(stage===12)monthly();clearTimeout(window.syncReport);window.syncReport=setTimeout(report,200)}
 document.addEventListener('input',e=>{if(e.target.dataset.k)set(e.target.dataset.k,e.target.value)})
 $('lang').onclick=()=>{lang=!lang;save();render()}
@@ -37,8 +37,8 @@ case 11:return valid('stop')&&valid('slot')
 case 12:return d.r.every((_,i)=>valid('plan'+i))&&valid('metric')&&amt('quota')&&Number.isInteger(+d.quota)&&valid('fix')&&valid('first')
 case 13:return !!d.sig
 default:return true}}
-function advance(){if(!ready(stage)){alert(T('Complete this step before continuing.','请完成此步骤。'));return}
-if(stage===13&&!d.issued){if(!confirm(T('Issue your workshop certificate and lock this plan?','签发活动证书并锁定此计划？')))return;d.issued=true;d.no='SV-27-'+d.id.toUpperCase();room='';link?.close();peer?.destroy();if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search)}
+function advance(){if(!room||stage>=cap||d.issued)return;if(!ready(stage)){alert(T('Complete this step before continuing.','请完成此步骤。'));return}
+if(stage===13&&!d.issued){if(!confirm(T('Issue your workshop certificate and lock this plan?','签发活动证书并锁定此计划？')))return;d.issued=true;d.no='SV-27-'+d.id.toUpperCase();report();if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search)}
 go(stage+1)}
 function calc(){let x=+d.visits*d.ratio/100*d.size*12;$('calc').innerHTML=grid(box(T('Expected annual production','预计全年业绩'),'<b class=num>'+rm(x)+'</b>')+box(T('Gap to target','距离目标'),'<b class=num>'+rm(Math.max(0,d.target-x))+'</b>'));for(let k of ['visits','ratio'])$(k).textContent=d[k]+(k==='ratio'?'%':'')}
 function monthly(){$('prem').textContent=rm(d.target/12)+'  ·  '+(d.quota||'—')+' '+(d.metric||'')}
@@ -46,7 +46,7 @@ function riskName(i){return i===7?esc(d.other||L(risk[i])):L(risk[i])}
 function page(){
 let name=esc(d.name),a=T('Your monthly premium','你的每月保费')
 switch(stage){
-case 0:return hero('01 / 01 / 2027   •   STABLE VISION',T('A year in your hands.','未来一年，由你掌握。'),T('Insurance business strategy · A personal workshop','保险业务策略 · 个人工作坊'))+sect(T('Check in','签到'),grid(field('name',T('First name or alias','名字或昵称'),'text','',28)+field('target',T('2027 production target (RM)','2027 年业绩目标（RM）'),'number'))+'<p class=muted>'+T('Use your own device. Entries stay in this browser. In live mode the host receives a random attendance ID, progress and selected risk categories. Leave out client details.','请用个人设备。记录保存在本浏览器。同步时主持人会收到随机编号、进度及风险类别。请勿填写客户资料。')+'</p>')
+case 0:return hero('01 / 01 / 2027   •   STABLE VISION',T('A year in your hands.','未来一年，由你掌握。'),T('Insurance business strategy · A personal workshop','保险业务策略 · 个人工作坊'))+sect(T('Check in','签到'),grid(field('name',T('First name or alias','名字或昵称'),'text','',28)+field('target',T('2027 production target (RM)','2027 年业绩目标（RM）'),'number'))+'<p class=muted>'+T('Use your own device. Personal details stay here. Encrypted room updates include device ID, progress and risk categories via a public relay. Leave out client details.','请用个人设备。个人资料保存在本机。随机编号、进度及风险类别通过公共中继加密传输。请勿填写客户资料。')+'</p>')
 case 1:return hero('31 DEC 2027  /  23:59',T('Happy 2028, ','新年快乐，')+name+'!',T('Imagine the year has ended. You worked hard, but you missed your ','假设一年已过。尽管很努力，你还是未能达到 ')+rm(d.target)+T(' target. What happened?',' 的目标。发生了什么？'))+sect(T('A message from Claims','理赔部来信'),T('Your fictional Business Success policy is on file. Please submit your claim.','我们查到了你的模拟事业成功保单。请提交理赔申请。'))
 case 2:return sect(T('What cost you the year?','什么让你错过目标？'),'<p>'+T('Tap three causes in order of impact. Tap again to remove.','依影响程度点选三项。再次点击可取消。')+'</p>'+grid(risk.map((x,i)=>btn((d.r.includes(i)?(d.r.indexOf(i)+1)+' · ':'')+L(x),'rank('+i+')',d.r.includes(i)?'on':'')).join(''))+(d.r.includes(7)?field('other',T('Describe your reason','说明原因')):''))
 case 3:return sect(T('Claim investigation','理赔调查'),tag('01 / '+riskName(d.r[0]))+T('Has this happened before?','以前发生过吗？')+pick('repeat',['First time|首次','In 2026|2026年','Several years|连续几年'])+'<hr>'+T('Did you take preventive action?','你有采取预防措施吗？')+pick('act',['Yes|有','Partly|部分','No|没有'])+field('signal',T('What was the first warning sign?','最早的警讯是什么？')))
@@ -85,31 +85,115 @@ paper();line(T('Success Assurance 2027','事业成功保单 2027'),262,78,ink,'G
 d.r.forEach((x,i)=>{line((i+1)+'   /   '+(x===7?d.other:L(risk[x])),795+i*170,26,gold);wrap(d['plan'+i],840+i*170)})
 let im=new Image;im.onload=()=>{p.drawImage(im,380,1330,480,110);line(T('Policyholder signature','持有人签名'),1480,24,gold);line(T('Workshop simulation only. No insurance coverage or guaranteed result.','仅供模拟活动，无实际保障或回报承诺。'),1590,24);add();doc.addPage();paper();line(T('My business plan','我的事业计划'),215,54,ink,'Georgia');['market','channel','trial','lever','who','need','how','stop','slot','fix','first'].forEach((k,i)=>{line(L(['Existing market|现有市场','New channel|新渠道','First experiment|首次实验','Growth lever|增长因素','Who I help|服务对象','Client need|需求','My approach|方法','Simplify|简化','Protected time|预留时段','If I fall behind|落后时的行动','First 72 hours|未来72小时'][i]),285+i*120,24,gold);wrap(d[k],320+i*120)});add();download(doc.output('blob'),d.no+'.pdf')};im.src=d.sig}
 const notes=['4 min • Share the QR. Ask for aliases and a private target. Keep this tab awake.|4分钟 • 展示二维码，输入昵称及目标。保持页面开启。','3 min • Wish everyone a happy 2028. Pause before mentioning the shortfall.|3分钟 • 祝大家2028年快乐。稍停再宣布未达标。','5 min • Rank three reasons. Reveal group patterns only when enough people have answered.|5分钟 • 选三个原因，人数足够才公布统计。','4 min • Ask when the first warning appeared. Invite a volunteer.|4分钟 • 何时发现警讯？邀请自愿分享。','3 min • If it happens every year, is it a surprise? This is a fictional decision.|3分钟 • 每年发生还算意外吗？说明这是模拟。','3 min • Give them the year back. Identify one controllable response.|3分钟 • 重回年初，找出可控行动。','6 min • Score actual habits. Keep individual answers private.|6分钟 • 根据实际习惯评分，保护个人隐私。','3 min • Does the weakest area match their claim? Discuss in pairs.|3分钟 • 弱点跟理赔原因吻合吗？两人讨论。','4 min • Choose an existing source and a new experiment.|4分钟 • 选现有客源及新尝试。','5 min • Change one variable at a time. Ask what capacity each scenario needs.|5分钟 • 每次调一个变量，讨论需要的资源。','3 min • Ask partners to introduce each other in one sentence.|3分钟 • 互相用一句话介绍对方。','3 min • Put two hours on the calendar. What will give way?|3分钟 • 腾出两小时，放下什么？','7 min • Set a measurable monthly premium. Agree on a month-end review date.|7分钟 • 设每月行动保费，约好月底检视日期。','4 min • Sign with initials. Open the last stage for everyone to issue and save.|4分钟 • 简签。开放最后一步以签发和保存。','3 min • Download PDF and backup. Close with “Have you paid this month’s premium?”|3分钟 • 下载证书和备份。最后问：这个月的保费交了吗？']
-function net(){if(host)return;$('net').innerHTML=(localOK?'':'<p class=error>'+T('Device storage unavailable. Save a backup before closing.','本机无法储存，请关闭前备份。')+'</p>')+(room?'<div class=row>'+ (connected?T('● Live · ','● 同步中 · ')+L(chapters[cap]):T('Connecting… If unavailable, follow verbally.','连接中…无法同步时请跟随口头提示。'))+btn(T('Switch to manual','改为手动'),'manual()')+'</div>':'')}
-function manual(){room='';link?.close();peer?.destroy();clearInterval(timer);if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search);render()}
-function report(){if(stage===14)return;if(link?.open)link.send({id:d.id,n:stage,ok:ready(stage),risks:stage>=2&&d.r.length===3?d.r:[]})}
 function groups(){let rows=[...clients.values()].filter(c=>c.open&&c.last?.risks.length===3);return {n:rows.length,bars:risk.map((_,i)=>rows.filter(c=>c.last.risks.includes(i)).length)}}
 function bars(g){return g&&g.n>=3?box(T('Group response','小组回应')+' · '+g.n,risk.map((x,i)=>L(x)+' · '+pct(g.bars[i],g.n)+'<progress max="'+g.n+'" value="'+g.bars[i]+'"></progress>').join('')):''}
-function broadcast(){let g=groups();for(let c of clients.values())if(c.open)c.send({cap,g:shared&&g.n>=3?g:null})}
-function monitor(){let rows=[...clients.values()].filter(c=>c.open),g=groups();$('stats').innerHTML=box(T('Live attendance','在线人数'),rows.length+' · '+T('Ready','已完成')+' '+rows.filter(c=>c.last&&(c.last.n>cap||c.last.n===cap&&c.last.ok)).length+' / '+rows.length+'<p>'+rows.map(c=>esc(c.last?.id.slice(-4)||'…')+' · '+((c.last?.n||0)+1)+(c.last?.ok?' ✓':'')).join('　')+'</p>')+bars(g)+(g.n>=3?btn(shared?T('Hide results','隐藏统计'):T('Share group results','展示统计'),'shared=!shared;broadcast();monitor()'):'')+btn(T('Export counts','导出统计'),"download(new Blob([JSON.stringify(groups())]),'group.json')")}
-function slide(i){cap=i;shared=false;broadcast();dashboard()}
-function dashboard(){let url=location.href.split('#')[0]+'#join-'+hostId
-$('screen').innerHTML=sect(T('Facilitator','主持人'),'<div class=row><div>'+tag(T('Live • test first','同步 • 先测试'))+'<div id=qr></div></div><div>'+tag(T('Manual • recommended','手动 • 推荐'))+'<div id=manualqr></div></div><div style="flex:1;min-width:200px"><p id=state>'+(connected?T('Signalling ready • verify attendance','信令就绪 • 请确认在线人数'):T('Live connection pending. Manual cues available.','正在连接，亦可口头引导。'))+'</p><input readonly onclick="this.select()" value="'+esc(url)+'">'+btn(T('Copy invite','复制链接'),"navigator.clipboard.writeText(this.previousElementSibling.value).catch(()=>this.previousElementSibling.select())")+'</div></div>')+'<div class=dark>'+tag((cap+1)+' / 15')+'<h2>'+L(chapters[cap])+'</h2><p>'+L(notes[cap])+'</p><div class=row>'+(cap?btn(T('Previous','上一步'),'slide('+(cap-1)+')'):'')+(cap<14?btn(T('Open next','开放下一步')+' → '+L(chapters[cap+1]),'slide('+(cap+1)+')'):'')+'</div></div><details><summary>'+T('Full running order','完整流程')+'</summary>'+notes.map((x,i)=>'<p>'+(i+1)+' · '+L(x)+'</p>').join('')+'</details>'
-if(location.protocol!=='file:')new QRCode($('qr'),{text:url,width:192,height:192,correctLevel:QRCode.CorrectLevel.M});else $('qr').textContent='Local preview • Upload to Pages for QR'
-if(location.protocol!=='file:')new QRCode($('manualqr'),{text:location.href.split('#')[0],width:192,height:192,correctLevel:QRCode.CorrectLevel.M});monitor();$('foot').innerHTML='<a href="'+esc(location.pathname)+'" target="_blank">'+T('Open manual rehearsal','打开手动演练')+'</a>'}
-function startPeer(){if(!window.Peer)return
-peer=new Peer(host?'sv27-'+hostId:undefined,{debug:0})
-peer.on('error',()=>{if(!host&&!link?.open){connected=false;net()}})
-peer.on('disconnected',()=>{if(!peer.destroyed)try{peer.reconnect()}catch{}})
-if(host){peer.on('open',()=>{connected=true;dashboard()});peer.on('connection',c=>{c.on('open',()=>{clients.set(c.peer,c);broadcast();monitor()});c.on('data',v=>{if(!v||!/^[a-f0-9]{12}$/.test(v.id)||!Number.isInteger(v.n)||!Array.isArray(v.risks))return;c.last=v;monitor();if(shared)broadcast()});c.on('close',()=>{clients.delete(c.peer);monitor();broadcast()})})}
-else{function join(){if(!room||!peer.open||link?.open)return;link?.close();let c=link=peer.connect('sv27-'+room,{reliable:true});c.on('open',()=>{connected=true;net();report()});c.on('close',()=>{if(c===link){connected=false;net()}});c.on('data',v=>{if(!Number.isInteger(v.cap)||v.cap<0||v.cap>14)return;let changed=cap!==v.cap;cap=v.cap;totals=v.g;$('stats').innerHTML=bars(totals);if(changed&&cap===stage+1&&stage>0&&stage<13&&ready(stage))go(stage+1);else navigation()})}
-peer.on('open',join);timer=setInterval(join,10000)}}
-function navigation(){let locked=room&&stage>=cap;$('nav').innerHTML=stage===14?'':'<div class=row>'+(stage?btn(T('Back','返回'),'go('+(stage-1)+')'):'<span></span>')+(locked?'<span>'+T('Waiting for facilitator…','等候主持人…')+'</span>':btn(stage===13?T('Issue policy','签发保单'):stage===0?T('Start','开始'):T('Continue','继续')+' →','advance()','cta'))+'</div>'}
-function render(){document.documentElement.lang=lang?'zh-Hans':'en';$('lang').textContent=lang?'English':'中文';if(host){dashboard();return}net()
-$('screen').innerHTML='<div class=stage>'+ (stage?tag((stage+1)+' / 15   ·   '+L(chapters[stage]))+'<progress max=15 value="'+(stage+1)+'"></progress>':'')+page()+'</div>';navigation();if(stage===9)calc();if(stage===12)monthly();if(stage===13)sign()
-$('foot').innerHTML='<span>'+T('Stored on this browser • Workshop simulation','本浏览器保存 • 模拟活动')+'</span><details><summary>'+T('Session tools','会议工具')+'</summary><p>'+btn(T('Facilitator','主持人'),"window.open(location.pathname+'#host','_blank')")+' '+btn(T('Reset this device','重设本机'),"resetAll()")+'</p><label>'+T('Restore your private JSON backup','恢复私人 JSON 备份')+'<input type=file accept=".json" onchange="restore(this.files[0])"></label></details>'}
-function resetAll(){if(confirm(T('Delete this local plan and reviews? Save a backup first.','删除本机计划及记录？请先备份。'))){d={};init();go(0)}}
-init();if(d.issued){room='';stage=14}else if(room&&d.session!==room){d.session=room;stage=0;d.page=0;save()}
-render();if(host||room)startPeer()
-if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+const enc=new TextEncoder(),sub=crypto.subtle,hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''),raw=h=>Uint8Array.from(h.match(/../g),v=>parseInt(v,16)),digest=async x=>hex(await sub.digest('SHA-256',enc.encode(x))),curve={name:'ECDSA',namedCurve:'P-256'},signAlg={name:'ECDSA',hash:'SHA-256'}
+const build='svab64a9d281',hostHash='946173343b05baaaaed6ce5a91026a68beb00f7901d073bea339972610468299',locks=["36c09390fc748283503065b065f2b3b7bd5de8dcee1853edaa4eeb5f8cce0ea2", "3c241969bf05f6c6b581aace221e903b4caf4558dcd497a19156111d9489529c", "29a409d2a3ebb32c1dce74899b3ca8c68e31f6838459209349411aecf40bc339", "07fba08b39e3b201e67e4a1f28c5e50368581148d91d785d17c6b209c453f617", "4020724a43fce3819ae86a960cffac588f6121fca17724791260d0e4ac112d41", "a7794d9dfbb570643867e28fa5f4d929916b05c73142200753d45a7ca49faa7d", "a6c3c9072663da547fbc6f2a984af862df4c608e6d818b878ff4f9e58b4c9fde", "8bec3ae7587b3e68139ee30265585c76f155fe178023a162dab3b91040c58c13", "05f6c15bf56a6c8513657391dcad2aaae88db79249f8b9c90545a47d392d88fe", "488d1427eadbf2554486738b62c24b078537b6b2458b80e000b850cabe3af06b", "cc7af280ec78be7da393956948818b94f2bad077c68301d8aa7df3fac870c1b6", "4b74fc0900dd18b2fc4ed6d563d788a911a20afcb0e73fd235b8f673ee147ea4", "2cb67e109145f4d3e7c50658c08c1234df92251e25e1e1e926bffb0d3344744f", "6a1bdb3bf8ad8045f698d5066181c49f3cc297c4c274aa2613b40366304d6dd0", "07004044e6b3ac2e9c3dac61a9c3300c15d7256dca20167fb0c958c053f51f69"]
+let auth='',identity,signer,verifier,secret,bus,topic='',lastSeen=0,lastSeq=0,lastSent=0,seq=0,rev=0,invite='',unlocked=false
+function online(){return !!bus?.connected&&(host||Date.now()-lastSeen<12500)}
+function net(){if(!$('net'))return
+$('net').innerHTML=(!localOK?'<p class=error>Storage unavailable · Keep this tab open</p>':'')+(!room?'':(online()?T('● Live','● 在线'):T('○ Waiting for sync · releases stay locked','○ 等待同步 · 进度已锁定'))+' · '+T('Open through ','已开放至 ')+(cap+1)+'/15')}
+function status(){return {id:d.id,n:stage,ok:ready(stage),risks:stage>=2&&d.r.length===3?d.r:[]}}
+async function send(kind,v){
+ if(!bus?.connected||!secret)return
+ try{let iv=crypto.getRandomValues(new Uint8Array(12)),text=JSON.stringify(v),sig=host?hex(await sub.sign(signAlg,signer,enc.encode(text))):''
+ let data=await sub.encrypt({name:'AES-GCM',iv},secret,enc.encode(JSON.stringify([text,sig])))
+ if(bus.connected)bus.publish(topic+kind,hex(iv)+hex(data),{qos:0,retain:false})}catch{}
+}
+function report(){if(!host&&room&&bus?.connected){clearTimeout(window.st);window.st=setTimeout(()=>send('r',status()),150)}}
+function broadcast(){if(!host||!unlocked)return;let g=groups();send('s',{n:cap,t:Math.max(Date.now(),seq+1),rev,g:shared&&g.n>=3?g:null});seq=Math.max(Date.now(),seq+1)}
+function receiveStage(n){
+ let changed=cap!==n;cap=n
+ if(d.issued)return; if(stage>cap){go(cap)}
+ else if(changed&&cap===stage+1&&stage<13&&ready(stage)){go(stage+1)}
+ else navigation()
+ net()
+}
+async function message(t,b){
+ try{
+ if(b.length>4096)return
+ let h=b.toString(),plain=await sub.decrypt({name:'AES-GCM',iv:raw(h.slice(0,24))},secret,raw(h.slice(24)))
+ let [text,sig]=JSON.parse(new TextDecoder().decode(plain)),v=JSON.parse(text)
+ if(!Number.isInteger(v.n)||v.n<0||v.n>14)return
+ if(host){
+ if(t!==topic+'r'||!/^[a-f0-9]{12}$/.test(v.id)||!Array.isArray(v.risks)||v.risks.length>3)return
+ clients.set(v.id,{open:true,last:v,time:Date.now()});monitor()
+ }else{
+ if(t!==topic+'s'||!await sub.verify(signAlg,verifier,raw(sig),enc.encode(text))||v.t<=lastSeq)return
+ lastSeen=Date.now();lastSeq=v.t
+ if(v.rev>=Number(d.override||0)){d.override=0;d.rev=v.rev;d.limit=v.n;save();if(cap!==v.n)receiveStage(v.n)}
+ totals=v.g;$('stats').innerHTML=bars(totals);net()
+ }
+ }catch{}
+}
+function connect(){
+ if(!window.mqtt)return
+ bus=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'sv27'+uid(),clean:true,keepalive:20,connectTimeout:8500,reconnectPeriod:3500,queueQoSZero:false,protocolVersion:4})
+ bus.on('error',()=>net());bus.on('close',net);bus.on('message',message)
+ bus.on('connect',()=>{bus.subscribe(topic+(host?'r':'s'),()=>host?broadcast():report());net()})
+ function pulse(){if(host){for(let [id,c] of clients)if(Date.now()-c.time>23000)clients.delete(id);monitor();broadcast()}else report();net()}
+ setInterval(pulse,host?3000:6500)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()})
+ window.addEventListener('pageshow',pulse)
+}
+function monitor(){
+ let rows=[...clients.values()],g=groups()
+ if(!$('presence'))return
+ $('presence').textContent=(online()?T('Relay connected','中继已连接'):T('Connecting · use chapter codes if needed','连接中 · 必要时使用章节码'))+'  /  '+T('Present ','在线 ')+rows.length+'  /  '+T('Ready ','已完成 ')+rows.filter(c=>c.last.n===cap&&c.last.ok).length
+ $('roster').textContent=rows.map(c=>c.last.id.slice(-4)+' · '+(c.last.n+1)+(c.last.ok?' ✓':'')).join('　')
+ $('counts').innerHTML=bars(g)
+}
+function slide(n){if(!unlocked||n<0||n>14||n===cap)return;
+ if(n>cap&&[...clients.values()].some(c=>c.last.n<cap||!c.last.ok)&&!confirm(T('Some participants are still working. Open the next screen anyway? They can catch up.','部分参加者未完成，仍要开放下一步吗？')))return;cap=n;shared=false;rev=Date.now();identity.rev=rev;identity.cap=n;localStorage.setItem(build+'host',JSON.stringify(identity));dashboard();broadcast();scrollTo(0,0)}
+async function code(n){return String(parseInt((await digest(build+':'+auth+':'+n)).slice(0,10),16)%100000000).padStart(8,'0')}
+async function release(){
+ let expected=cap;
+ let v=prompt(T('Enter the 8-digit code for screen ','请输入八位章节码，屏幕 ')+(cap+2))
+ if(!v)return
+ if(await digest(build+':'+(cap+1)+':'+v.trim())!==locks[cap+1])return alert(T('Check the code and screen number.','请检查章节码和屏幕编号。'))
+ if(expected!==cap)return;d.override=(d.rev||0)+1;d.limit=cap+1;save();receiveStage(cap+1)
+}
+function dashboard(){
+ if(!unlocked){$('screen').innerHTML=sect(T('Presenter access','主持人登录'),'<form onsubmit="event.preventDefault();login()"><input id=pin type=password autocomplete=off placeholder="Presenter key"><button class=cta>'+T('Unlock','解锁')+'</button></form>');return}
+ $('screen').innerHTML='<div class=dark>'+tag('STABLE VISION  /  '+(cap+1)+' of 15')+'<h2>'+L(chapters[cap])+'</h2><p>'+L(notes[cap])+'</p><p id=presence></p><div class=row>'+(cap?btn(T('Previous','上一步'),'slide('+(cap-1)+')'):'')+(cap<14?btn(T('Open next','开放下一步')+' → '+L(chapters[cap+1]),'slide('+(cap+1)+')'):'')+'</div></div>'+sect(T('Invite participants','邀请参与者'),'<div class=row><div id=qr style="width:396px"></div><div style="flex:1;min-width:180px"><p>'+T('Scan once in Safari. Keep this tab open.','使用 Safari 扫码，保持此页面开启。')+'</p><input id=url readonly onclick="this.select()" value="'+esc(invite)+'">'+btn(T('Copy invitation','复制邀请'),"navigator.clipboard.writeText(invite).catch(()=>$('url').select())")+'</div></div>')+'<article><details><summary>'+T('Backup code for this screen','当前屏幕备用码')+'</summary><b class=num id=code></b>'+T('Open next first. Read only the current code aloud.','先开放下一步，仅念出当前章节码。')+'</details></article><p id=roster></p><div id=counts></div>'+btn(shared?T('Hide group results','隐藏统计'):T('Share results (3+ responses)','分享统计（至少3人）'),'shared=!shared;dashboard();broadcast()')+' '+btn(T('Export counts','导出统计'),"download(new Blob([JSON.stringify(groups())]),'group.json')")+'<details><summary>'+T('Running order','会议流程')+'</summary>'+notes.map((x,i)=>'<p>'+(i+1)+' · '+L(x)+'</p>').join('')+'</details>'
+ new QRCode($('qr'),{text:invite,width:360,height:360,correctLevel:QRCode.CorrectLevel.L})
+ let n=cap;code(n).then(x=>{if(n===cap&&$('code'))$('code').textContent=n?x:'Check-in'})
+ $('foot').innerHTML=btn(T('New room','新会议'),"if(confirm('Replace room? Everyone will need a new QR.')){localStorage.removeItem(build+'host');location.reload()}")+' '+btn(T('Lock console','锁定控制台'),"sessionStorage.removeItem(build);location.reload()")
+ monitor()
+}
+async function login(auto=false){
+ auth=auto?sessionStorage.getItem(build):$('pin').value.trim()
+ if(!auth||await digest(auth)!==hostHash){if(!auto)alert(T('Incorrect presenter key','主持人密钥错误'));return}
+ sessionStorage.setItem(build,auth);identity=JSON.parse(localStorage.getItem(build+'host')||'null')
+ if(!identity){let kp=await sub.generateKey(curve,true,['sign','verify']);identity={pk:await sub.exportKey('jwk',kp.privateKey),pub:hex(await sub.exportKey('raw',kp.publicKey)),key:hex(crypto.getRandomValues(new Uint8Array(16))),cap:0,rev:Date.now()};localStorage.setItem(build+'host',JSON.stringify(identity))}
+ signer=await sub.importKey('jwk',identity.pk,curve,false,['sign']);cap=identity.cap;rev=identity.rev;room=identity.key+identity.pub;invite=location.href.split('#')[0]+'#join-'+room
+ unlocked=true;dashboard();await wire()
+}
+async function wire(){
+ topic='sv27/'+(await digest(room)).slice(0,32)+'/'
+ secret=await sub.importKey('raw',raw(room.slice(0,32)),'AES-GCM',false,['encrypt','decrypt'])
+ if(!host)verifier=await sub.importKey('raw',raw(room.slice(32)),curve,false,['verify'])
+ connect()
+}
+function navigation(){let locked=stage>=cap
+ $('nav').innerHTML=stage===14?'':'<div class=row>'+(stage?btn(T('Back','返回'),'go('+(stage-1)+')'):'<span></span>')+(locked?'<span>'+T('Waiting for presenter','等待主持人')+'</span>':btn(stage===13?T('Issue policy','签发保单'):T('Continue','继续')+' →','advance()','cta'))+'</div>'+(locked&&cap<14?'<p>'+btn(T('Enter chapter code','输入章节码'),'release()')+'</p>':'')}
+function render(){
+ document.documentElement.lang=lang?'zh-Hans':'en';$('lang').textContent=lang?'English':'中文'
+ if(host){dashboard();return}
+ net()
+ if(!room&&!d.issued){$('screen').innerHTML=hero('STABLE VISION / 2027',T('Ready to join?','准备好了吗？'),T('Scan the presenter’s QR code or open your invitation in Safari.','请扫描主持人的二维码，或使用 Safari 打开邀请链接。'));$('foot').innerHTML='<label>'+T('Restore issued policy','恢复已签发保单')+'<input type=file accept=".json" onchange="restore(this.files[0])"></label>';return}
+ $('screen').innerHTML='<div class=stage>'+tag((stage+1)+' / 15   ·   '+L(chapters[stage]))+'<progress max=15 value="'+(stage+1)+'"></progress>'+page()+'</div>';navigation();if(stage===9)calc();if(stage===12)monthly();if(stage===13)sign()
+ $('foot').innerHTML=T('Device ','设备 ')+d.id.slice(-4)+' · '+T('Workshop simulation','模拟活动')
+}
+async function start(){
+ if(!sub){$('screen').textContent='Open the HTTPS GitHub Pages link in Safari.';return}
+ if(host){render();await login(true);return}
+ if(room&&room!==d.session){if(d.issued&&!confirm(T('Replace your saved plan? Download a backup first.','替换原计划？请先备份。'))){location.replace(location.href.split('#')[0]);location.reload();return}d={session:room};stage=0;init()}
+ if(!room&&d.session&&!d.issued&&/^[a-f0-9]{162}$/.test(d.session))room=d.session
+ cap=d.issued?14:Math.min(14,d.limit||0);stage=d.issued?14:Math.min(stage,cap)
+ render();if(room&&!d.issued)await wire()
+}
+window.addEventListener('hashchange',()=>location.reload())
+start().catch(()=>{if(!$('screen').textContent)$('screen').textContent='Please enable Safari site storage and reload.'})
+
 </script></body></html>
