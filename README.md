@@ -1,10 +1,14 @@
-# FutureSelf Live 1.2.2 • iPad workshop
+# FutureSelf Live 1.2.3 • iPad workshop
 
 Upload the contents of this ZIP to the root of a GitHub Pages repository. Keep your private presenter text file off GitHub. A fresh repository avoids old workshop links or cached files. Use HTTPS and Safari with normal site storage. If upgrading, replace all files together, close old tabs and check that the base page asks for an invitation. Existing V1.0 plans are kept separate. Save old backups first.
 
-## Changes in 1.2.2
+## Changes in 1.2.3
 
-Start with index.html?v=1.2.2#host in one presenter tab. Have everyone use the new invitation. The key and chapter codes are unchanged. Back up existing policies before joining a new session. Issued policies retain their original terms. An unfinished 1.2.1 plan reopened through its previous link needs a new annual allocation before it can be issued.
+Each participant field has a reference example in English or Chinese. Examples are separate from answers. The 2026 example counts on screen 9 add up to the participant’s declared client total. The 2027 examples are illustrative and do not set any targets. Personal answers, validation and issued documents use the participant’s actual inputs. The calculator still uses its existing editable assumptions.
+
+## Annual planner and validation
+
+Start with index.html?v=1.2.3#host in one presenter tab. Have everyone use the new invitation. The key and chapter codes are unchanged. Back up existing policies before joining a new session. Issued policies retain their original terms. An unfinished 1.2.1 plan reopened through its previous link needs a new annual allocation before it can be issued.
 
 Screen 9 uses all new clients entered on screen 7. Choose actual or estimated attribution. Count each client once, even if they bought several policies. Unused source cells count as zero. Set annual 2027 targets per channel and record one priority action. Percentages show each channel’s share within its own year. When 2026 was zero, the app shows new counts without a growth percentage.
 
